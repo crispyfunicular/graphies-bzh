@@ -1,0 +1,111 @@
+{
+  "description": "Couche graphémique et phonologique : vannetais (graphie Herrieu / Dihunamb) <-> KLT (1908). Règles appliquées dans l'ordre, mot par mot, APRÈS le lexique (lexicon_vannetais_klt.json) : un mot trouvé dans le lexique n'est pas soumis aux règles. Les motifs sont des expressions régulières Python appliquées au mot en minuscules, apostrophes normalisées en '.",
+  "champs": {
+    "id": "identifiant affiché dans la trace (--trace)",
+    "nom": "description courte",
+    "motif": "expression régulière ; $ = fin de mot (ou de segment d'un composé)",
+    "remplacement": "texte de remplacement (\\1 = premier groupe capturé)",
+    "exceptions": "facultatif : formes d'entrée (minuscules) sur lesquelles la règle ne s'applique pas",
+    "portee": "facultatif : segment (défaut, chaque partie d'un composé à trait d'union) ou mot (mot entier)",
+    "source": "tableau (tableau_vannetais_KLT.md) ou ajout (à valider)",
+    "note": "facultatif"
+  },
+  "vers_klt": [
+    {
+      "id": "VK-he",
+      "nom": "conditionnel -he → -fe",
+      "motif": "he$",
+      "remplacement": "fe",
+      "source": "tableau",
+      "note": "Placée avant les règles sur h (vehe → vefe, et non vec'he)."
+    },
+    {
+      "id": "VK-rh",
+      "nom": "h après r → c'h",
+      "motif": "(?<=r)h",
+      "remplacement": "c'h",
+      "source": "tableau",
+      "note": "diforhieu → diforc'hiou. Les mots où ce h vient d'un ancien th (nerh → nerz, porh → porz, a-barh → e-barz) sont dans le lexique."
+    },
+    {
+      "id": "VK-h-final",
+      "nom": "h final après voyelle → c'h",
+      "motif": "(?<=[aeiouyéèàùû])h$",
+      "remplacement": "c'h",
+      "source": "tableau",
+      "note": "deh → dec'h. Le z issu de th (rah → raz, breih → breiz) relève du lexique. Le h intervocalique n'est pas touché (bihan, ahont : h étymologique ; pehed → pec'hed au lexique)."
+    },
+    {
+      "id": "VK-eu",
+      "nom": "pluriel -eu, -ieu → -ou, -iou",
+      "motif": "eu$",
+      "remplacement": "ou",
+      "source": "tableau"
+    },
+    {
+      "id": "VK-é",
+      "nom": "é → e",
+      "motif": "é",
+      "remplacement": "e",
+      "source": "tableau"
+    },
+    {
+      "id": "VK-û",
+      "nom": "û, ù → v",
+      "motif": "[ûù]",
+      "remplacement": "v",
+      "source": "tableau",
+      "note": "skriûer → skriver. eùé → ivez est au lexique (z final non restituable par règle)."
+    },
+    {
+      "id": "VK-è",
+      "nom": "è → e",
+      "motif": "è",
+      "remplacement": "e",
+      "source": "ajout"
+    },
+    {
+      "id": "VK-à",
+      "nom": "à → a",
+      "motif": "à",
+      "remplacement": "a",
+      "source": "ajout"
+    }
+  ],
+  "vers_vannetais": [
+    {
+      "id": "KV-fe",
+      "nom": "conditionnel -fe → -he",
+      "motif": "fe$",
+      "remplacement": "he",
+      "exceptions": ["kafe"],
+      "source": "tableau"
+    },
+    {
+      "id": "KV-c'h",
+      "nom": "c'h → h",
+      "motif": "c'h",
+      "remplacement": "h",
+      "source": "tableau"
+    },
+    {
+      "id": "KV-ou",
+      "nom": "pluriel -ou, -iou → -eu, -ieu",
+      "motif": "ou$",
+      "remplacement": "eu",
+      "exceptions": ["daou", "gaou", "glaou"],
+      "source": "tableau"
+    }
+  ],
+  "mutations": {
+    "_commentaire": "Initiales mutées propres à une graphie, en plus des mutations communes (k → g, b → v…). En vannetais, la spirante c'h issue de mutation s'écrit h : er hah ↔ ar c'haz.",
+    "vers_klt": [
+      {"initiale_source": "h", "initiale_cible": "c'h", "radicale": "k", "nom": "spirantisation k → c'h (h vannetais)"},
+      {"initiale_source": "h", "initiale_cible": "c'h", "radicale": "g", "nom": "adoucissement g → c'h (h vannetais)"}
+    ],
+    "vers_vannetais": [
+      {"initiale_source": "c'h", "initiale_cible": "h", "radicale": "k", "nom": "spirantisation k → c'h (h vannetais)"},
+      {"initiale_source": "c'h", "initiale_cible": "h", "radicale": "g", "nom": "adoucissement g → c'h (h vannetais)"}
+    ]
+  }
+}

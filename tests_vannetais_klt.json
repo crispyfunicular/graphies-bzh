@@ -1,0 +1,28 @@
+{
+  "description": "Cas de test partagés par les deux moteurs : correspondance.py (python3 correspondance.py --tests) et convertisseur.js, le moteur de la page web (node tests.js). Chaque cas donne la graphie source (la cible est l'autre graphie), le texte d'entrée et le résultat attendu.",
+  "tests": [
+    {"de": "vannetais", "entree": "brehoneg rah", "attendu": "brezoneg raz"},
+    {"de": "vannetais", "entree": "diforhieu poelladenneu", "attendu": "diforc'hiou poelladennou"},
+    {"de": "vannetais", "entree": "e heller, klah", "attendu": "e c'heller, klask"},
+    {"de": "vannetais", "entree": "rein skriûer", "attendu": "rei skriver"},
+    {"de": "vannetais", "entree": "eùé skwér alhuéieu", "attendu": "ivez skwer alc'hweziou"},
+    {"de": "vannetais", "entree": "get labour, gat, àr diforhieu", "attendu": "gant labour, gant, war diforc'hiou"},
+    {"de": "vannetais", "entree": "aveid èl-se anehé genin", "attendu": "evid evel-ze anezo ganin"},
+    {"de": "vannetais", "entree": "e vehe", "attendu": "e vefe"},
+    {"de": "vannetais", "entree": "D'o lenn", "attendu": "Da lenn anezo"},
+    {"de": "vannetais", "entree": "a-barh an diforhieu", "attendu": "e-barz an diforc'hiou"},
+    {"de": "vannetais", "entree": "dre skwér, blead, mar", "attendu": "da skwer, bloavez, ma"},
+    {"de": "klt", "entree": "brezoneg raz", "attendu": "brehoneg rah"},
+    {"de": "klt", "entree": "diforc'hiou poelladennou", "attendu": "diforhieu poelladenneu"},
+    {"de": "klt", "entree": "e c'heller, klask", "attendu": "e heller, klah"},
+    {"de": "klt", "entree": "rei skriver ivez skwer alc'hweziou", "attendu": "rein skriûer eùé skwér alhuéieu"},
+    {"de": "klt", "entree": "gant labour war diforc'hiou", "attendu": "get labour àr diforhieu"},
+    {"de": "klt", "entree": "evid evel-ze anezo ganin", "attendu": "aveid èl-se anehé genin"},
+    {"de": "klt", "entree": "e vefe, kafe", "attendu": "e vehe, kafe"},
+    {"de": "klt", "entree": "da lenn anezo", "attendu": "d'o lenn"},
+    {"de": "klt", "entree": "e-barz an diforc'hiou", "attendu": "a-barh an diforhieu"},
+    {"de": "klt", "entree": "da skwer, bloavez, meur a, ma", "attendu": "dre skwér, blead, mar, ma"},
+    {"de": "vannetais", "entree": "bihan, deh", "attendu": "bihan, dec'h", "note": "h étymologique conservé, h final → c'h"},
+    {"de": "vannetais", "entree": "er hah, d'o zad", "attendu": "er c'haz, d'o zad", "note": "forme mutée ; d'o + mot hors de la liste des verbes"}
+  ]
+}

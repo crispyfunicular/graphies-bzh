@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vannetais ↔ KLT : convertisseur orthographique du breton</title>
+<meta name="description" content="Convertir un texte breton de la graphie vannetaise (Herrieu / Dihunamb) en KLT (1908), et inversement.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Vannetais ↔ KLT</h1>
+    <p>Conversion orthographique du breton entre la graphie vannetaise (Herrieu / <i>Dihunamb</i>) et le KLT (1908). <a href="fonctionnement.html">Comment ça marche ?</a></p>
+  </header>
+
+  <p id="etat" role="status">Chargement des données…</p>
+  <noscript><p class="aide">Cette page a besoin de JavaScript pour fonctionner.</p></noscript>
+  <div id="aide-fichier" class="aide" hidden>
+    <p>Cette page ne fonctionne pas ouverte directement depuis un fichier : le navigateur bloque alors le chargement des données. Lancez un petit serveur dans le dossier du projet :</p>
+    <pre><code>python3 -m http.server</code></pre>
+    <p>puis ouvrez <a href="http://localhost:8000">http://localhost:8000</a>.</p>
+  </div>
+
+  <section id="outil" hidden>
+    <div class="exemples">
+      <span>Essayer un exemple :</span>
+      <button type="button" class="exemple" data-de="vannetais">
+        <span class="graphie">Vannetais</span>
+        <span class="texte" lang="br">Dre skwér, get labour e heller klah an diforhieu.</span>
+      </button>
+      <button type="button" class="exemple" data-de="klt">
+        <span class="graphie">KLT</span>
+        <span class="texte" lang="br">Da skwer, gant labour e c'heller klask an diforc'hiou.</span>
+      </button>
+    </div>
+
+    <div class="volets">
+      <div class="volet">
+        <div class="entete">
+          <label for="entree" class="nom" id="nom-source"></label>
+        </div>
+        <textarea id="entree" lang="br" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </div>
+
+      <button id="inverser" type="button" title="Inverser le sens" aria-label="Inverser le sens de conversion">⇄</button>
+
+      <div class="volet">
+        <div class="entete">
+          <span class="nom" id="nom-cible"></span>
+          <button id="copier" type="button">Copier</button>
+        </div>
+        <div id="sortie" class="sortie" lang="br" tabindex="0" role="textbox"
+             aria-readonly="true" aria-multiline="true" aria-labelledby="nom-cible"></div>
+      </div>
+    </div>
+
+    <div class="options">
+      <label><input type="checkbox" id="surligner" checked> Surligner les mots modifiés</label>
+      <span class="legende" aria-hidden="true">
+        <span class="modifie">mot modifié</span>
+        <span class="ambigu">plusieurs formes possibles</span>
+      </span>
+    </div>
+
+    <details id="detail">
+      <summary>Détail des modifications (<span id="nb-modifs">0</span>)</summary>
+      <ul id="liste-modifs"></ul>
+    </details>
+  </section>
+
+  <footer>
+    <p>Conversion automatique par règles et lexique, sans traduction : relisez toujours le résultat.</p>
+    <p>Réalisé par <a href="https://bona-pellissier.net/">Morgane Bona-Pellissier</a>.</p>
+  </footer>
+</main>
+<script>
+  // Hors serveur (file://), les navigateurs bloquent le chargement des scripts et des données.
+  if (location.protocol === "file:") {
+    document.getElementById("etat").hidden = true;
+    document.getElementById("aide-fichier").hidden = false;
+  }
+</script>
+</body>
+</html>

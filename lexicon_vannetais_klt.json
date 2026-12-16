@@ -1,0 +1,60 @@
+{
+  "description": "Couche lexicale et morphosyntaxique : vannetais (graphie Herrieu / Dihunamb) <-> KLT (1908). Consultée AVANT les règles de rules_vannetais_klt.json. Les formes mutées sont reconnues automatiquement (er hah → kah → kaz → ar c'haz).",
+  "champs": {
+    "vannetais / klt": "forme ou liste de formes ; dans une liste, la première est retenue par défaut, les autres sont signalées comme alternatives",
+    "peurunvan": "facultatif, pour information (rappel du tableau)",
+    "sens": "facultatif : les_deux (défaut), vers_klt ou vers_vannetais",
+    "categorie": "facultatif, pour information",
+    "source": "tableau (tableau_vannetais_KLT.md) ou ajout (à valider)",
+    "note": "facultatif"
+  },
+  "mots": [
+    {"vannetais": "rah", "klt": "raz", "peurunvan": "razh", "categorie": "z < th", "source": "tableau"},
+    {"vannetais": "klah", "klt": "klask", "categorie": "métathèse", "source": "tableau"},
+    {"vannetais": "heller", "klt": "c'heller", "categorie": "h = c'h (mutation)", "source": "tableau"},
+    {"vannetais": "rein", "klt": "rei", "peurunvan": "reiñ", "categorie": "nasalisation finale", "source": "tableau"},
+    {"vannetais": "skriûer", "klt": "skriver", "categorie": "diacritiques", "source": "tableau"},
+    {"vannetais": "eùé", "klt": "ivez", "categorie": "diacritiques", "source": "tableau"},
+    {"vannetais": "skwér", "klt": "skwer", "peurunvan": "skouer", "categorie": "diacritiques", "source": "tableau"},
+    {"vannetais": ["get", "gat"], "klt": "gant", "categorie": "mot-outil", "source": "tableau"},
+    {"vannetais": "àr", "klt": "war", "categorie": "mot-outil", "source": "tableau"},
+    {"vannetais": "aveid", "klt": "evid", "peurunvan": "evit", "categorie": "mot-outil", "source": "tableau"},
+    {"vannetais": "èl-se", "klt": "evel-ze", "peurunvan": "evel-se", "categorie": "mot-outil", "source": "tableau"},
+    {"vannetais": "anehé", "klt": "anezo", "peurunvan": "anezhe", "categorie": "préposition conjuguée", "source": "tableau"},
+    {"vannetais": "genin", "klt": "ganin", "categorie": "préposition conjuguée", "source": "tableau"},
+    {"vannetais": "a-barh", "klt": "e-barz", "peurunvan": "e-barzh", "categorie": "géosynonyme", "source": "tableau"},
+    {"vannetais": "mar", "klt": ["ma", "meur a"], "sens": "vers_klt", "categorie": "géosynonyme", "source": "tableau", "note": "« si » / « plusieurs ». Sens inverse : seul « meur a » devient « mar » (voir expressions) ; « ma » reste « ma »."},
+    {"vannetais": "blead", "klt": "bloavez", "peurunvan": "bloavezh", "categorie": "géosynonyme", "source": "tableau"},
+
+    {"vannetais": "breih", "klt": "breiz", "peurunvan": "breizh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "koh", "klt": "koz", "peurunvan": "kozh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "kah", "klt": "kaz", "peurunvan": "kazh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "kreih", "klt": "kreiz", "peurunvan": "kreizh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "peh", "klt": "pez", "peurunvan": "pezh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "nerh", "klt": "nerz", "peurunvan": "nerzh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "porh", "klt": "porz", "peurunvan": "porzh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "ehomm", "klt": "ezomm", "peurunvan": "ezhomm", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "yeh", "klt": "yez", "peurunvan": "yezh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "yeheu", "klt": "yezou", "peurunvan": "yezhoù", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "doh", "klt": "ouz", "peurunvan": "ouzh", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "eh", "klt": "ez", "categorie": "particule verbale", "source": "ajout"},
+    {"vannetais": "yehed", "klt": "yec'hed", "categorie": "h = c'h (intervocalique)", "source": "ajout"},
+    {"vannetais": "pehed", "klt": "pec'hed", "categorie": "h = c'h (intervocalique)", "source": "ajout"},
+    {"vannetais": "deu", "klt": "daou", "categorie": "numéral", "source": "ajout"}
+  ],
+  "radicaux": [
+    {"vannetais": "brehon", "klt": "brezon", "peurunvan": "brezhon", "source": "tableau", "note": "brehoneg ↔ brezoneg et dérivés"},
+    {"vannetais": "alhué", "klt": "alc'hwez", "peurunvan": "alc'hwez", "source": "tableau", "note": "alhuéieu ↔ alc'hweziou"}
+  ],
+  "expressions": [
+    {"vannetais": "dre skwér", "klt": "da skwer", "peurunvan": "da skouer", "source": "tableau"},
+    {"vannetais": "mar", "klt": "meur a", "sens": "vers_vannetais", "source": "tableau"},
+    {
+      "vannetais": "d'o {verbe}",
+      "klt": "da {verbe} anezo",
+      "verbes": ["lenn"],
+      "source": "tableau",
+      "note": "Pronom objet proclitique o ↔ préposition conjuguée anezo (réordonnancement). Ne s'applique qu'aux verbes listés, pour ne pas toucher « d'o zad » (à leur père). Liste à compléter."
+    }
+  ]
+}
