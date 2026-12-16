@@ -1,5 +1,5 @@
 /**
- * convertisseur.js — conversion orthographique du breton : vannetais ↔ KLT
+ * convertisseur.js – conversion orthographique du breton : vannetais ↔ KLT
  *
  * Moteur de la page web : portage en JavaScript de correspondance.py, avec les
  * mêmes données (rules_vannetais_klt.json, lexicon_vannetais_klt.json), le même

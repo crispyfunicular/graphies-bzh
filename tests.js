@@ -1,4 +1,4 @@
-// tests.js — lance les cas de tests_vannetais_klt.json sur convertisseur.js,
+// tests.js – lance les cas de tests_vannetais_klt.json sur convertisseur.js,
 // le moteur de la page web (les mêmes cas que python3 correspondance.py --tests).
 //
 // Usage : node tests.js

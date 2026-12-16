@@ -1,4 +1,4 @@
-// fonctionnement.js — remplit les tableaux de la page Fonctionnement à partir des
+// fonctionnement.js – remplit les tableaux de la page Fonctionnement à partir des
 // fichiers de données : ils restent à jour quand on enrichit les règles ou le lexique.
 
 const $ = (id) => document.getElementById(id);
@@ -46,7 +46,7 @@ function tableauRegles(regles) {
     [code(r.id), ...aValider(r)],
     [r.nom, ...note(r.note)],
     [code(r.motif), " → ", code(r.remplacement)],
-    r.exceptions?.length ? breton(r.exceptions) : "—",
+    r.exceptions?.length ? breton(r.exceptions) : "–",
   ]));
 }
 

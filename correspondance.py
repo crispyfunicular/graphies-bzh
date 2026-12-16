@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-correspondance.py — conversion orthographique du breton
+correspondance.py – conversion orthographique du breton
 
     vannetais (Herrieu / Dihunamb)  ↔  KLT (1908)
 

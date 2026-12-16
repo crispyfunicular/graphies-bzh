@@ -1,6 +1,8 @@
-# graphie_bzh — vannetais ↔ KLT
+# graphies-bzh – conversion orthographique du breton
 
-Convertisseur orthographique du breton entre la graphie **vannetaise** (Mériadeg Herrieu / *Dihunamb*) et le **KLT** (1908), dans les deux sens. Il existe sous deux formes : une page web toute simple et un outil en ligne de commande. La méthode est symbolique, fondée sur des règles et un lexique explicites : elle n'est ni statistique ni neuronale.
+Conversion orthographique du breton par règles et lexique. Cette première version, de démonstration, convertit un texte entre la graphie **vannetaise** (Mériadeg Herrieu / *Dihunamb*) et le **KLT** (1908), dans les deux sens. Elle existe sous deux formes : une page web toute simple et un outil en ligne de commande. La méthode est symbolique, fondée sur des règles et un lexique explicites : elle n'est ni statistique ni neuronale.
+
+Essayer en ligne : <https://crispyfunicular.github.io/graphies-bzh/>
 
 ```
 Brehoneg a-barh an diforhieu   →   Brezoneg e-barz an diforc'hiou
@@ -26,7 +28,7 @@ La page est statique (HTML, CSS, JavaScript) : il n'y a ni serveur d'application
 python3 -m http.server
 ```
 
-**Sur GitHub Pages**, dans les réglages du dépôt : *Settings → Pages → Build and deployment*, choisissez la source *Deploy from a branch*, la branche principale et le dossier `/ (root)`. La page est alors publiée à l'adresse `https://<utilisateur>.github.io/graphie_bzh/`.
+**Sur GitHub Pages**, dans les réglages du dépôt : *Settings → Pages → Build and deployment*, choisissez la source *Deploy from a branch*, la branche principale et le dossier `/ (root)`. La page est alors publiée à l'adresse <https://crispyfunicular.github.io/graphies-bzh/>.
 
 ## La ligne de commande
 

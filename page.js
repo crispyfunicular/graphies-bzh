@@ -1,4 +1,4 @@
-// page.js — interface de la page web : charge les données, convertit pendant la
+// page.js – interface de la page web : charge les données, convertit pendant la
 // frappe, inverse le sens, propose des exemples, copie le résultat et affiche le
 // détail des modifications.
 
