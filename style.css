@@ -108,6 +108,7 @@ summary { cursor: pointer; font-weight: 600; }
 .aide pre { margin: .5rem 0; padding: .5rem .75rem; background: var(--carte); border-radius: .5rem; overflow-x: auto; }
 footer { margin-top: 2rem; font-size: .875rem; color: var(--doux); }
 footer p { margin: .25rem 0; }
+.lien-github svg { width: 1.15em; height: 1.15em; margin-right: .35em; vertical-align: -.2em; fill: currentColor; }
 
 /* Page Fonctionnement */
 main.doc { max-width: 60rem; }
