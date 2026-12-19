@@ -20,6 +20,8 @@
     {"de": "vannetais", "vers": "peurunvan", "entree": "én hé honzeu", "attendu": "en he c'homzoù", "remplacer": true},
     {"de": "vannetais", "vers": "peurunvan", "entree": "d’o lenn rah", "attendu": "da lenn anezho rac’h", "remplacer": true},
     {"de": "vannetais", "vers": "peurunvan", "entree": "d’an deskidi e heller", "attendu": "d’an deskidi e c’heller"},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "Mar bez e kreih ér gér", "attendu": "Mar bez e kreiz er gêr"},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "mar a dud é kér", "attendu": "meur a dud e kêr", "remplacer": true},
 
     {"de": "vannetais", "vers": "klt", "entree": "Mar a feson, get labour", "attendu": "Ma a feson, gant labour", "remplacer": true}
   ]

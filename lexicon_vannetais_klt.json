@@ -29,7 +29,7 @@
     {"vannetais": "breih", "klt": "breiz", "peurunvan": "breizh", "categorie": "z < th", "source": "ajout"},
     {"vannetais": "koh", "klt": "koz", "peurunvan": "kozh", "categorie": "z < th", "source": "ajout"},
     {"vannetais": "kah", "klt": "kaz", "peurunvan": "kazh", "categorie": "z < th", "source": "ajout"},
-    {"vannetais": "kreih", "klt": "kreiz", "peurunvan": "kreizh", "categorie": "z < th", "source": "ajout"},
+    {"vannetais": "kreih", "klt": "kreiz", "peurunvan": "kreiz", "source": "ajout", "note": "Favereau (KREIZ) : « centre, milieu », prononcé avec z en vannetais ; kreizh veut dire « cicatrice ». La forme kreih reste à confirmer dans les textes."},
     {"vannetais": "peh", "klt": "pez", "peurunvan": "pezh", "categorie": "z < th", "source": "ajout"},
     {"vannetais": "nerh", "klt": "nerz", "peurunvan": "nerzh", "categorie": "z < th", "source": "ajout"},
     {"vannetais": "porh", "klt": "porz", "peurunvan": "porzh", "categorie": "z < th", "source": "ajout"},
