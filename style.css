@@ -1,4 +1,4 @@
-/* style.css – mise en forme commune au convertisseur (index.html) et à la page Fonctionnement. */
+/* style.css – mise en forme commune au convertisseur (index.html) et aux pages Fonctionnement et État de l’art. */
 
 :root {
   color-scheme: light dark;
@@ -149,6 +149,14 @@ p.note { margin: 0 0 .6rem; }
   display: inline-block; padding: 0 .45rem; border: 1px solid var(--bord); border-radius: 999px;
   font-size: .75rem; color: var(--doux); white-space: nowrap;
 }
+
+/* Page État de l’art */
+main.etat-art { max-width: 72rem; }
+.etat-art table { min-width: 52rem; }
+.etat-art th:nth-child(1) { width: 17%; }
+.etat-art th:nth-child(2) { width: 12%; }
+.etat-art th:nth-child(3) { width: 11%; }
+.etat-art th:nth-child(4) { width: 28%; }
 
 @media (max-width: 48rem) {
   main { padding-top: 1.25rem; }
