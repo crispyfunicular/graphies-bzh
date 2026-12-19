@@ -1,0 +1,35 @@
+{
+  "description": "Graphies proposées par la page web et paires de conversion entre elles. Chaque paire a son fichier de règles et son fichier de lexique, au même format que rules_vannetais_klt.json et lexicon_vannetais_klt.json. Les variantes dialectales valent pour toutes les paires.",
+  "champs": {
+    "graphies": "id (clé utilisée dans les fichiers de données), nom affiché, précision affichée entre parenthèses",
+    "paires": "les deux graphies, les fichiers de règles et de lexique ; sens : facultatif, liste des sens disponibles (vers_<graphie>), les deux par défaut ; provisoire : true si les données restent à valider",
+    "variantes_dialectales": "fichier des variantes dialectales"
+  },
+  "graphies": [
+    {"id": "vannetais", "nom": "Vannetais", "precision": "Herrieu / Dihunamb"},
+    {"id": "klt", "nom": "KLT", "precision": "1908"},
+    {"id": "peurunvan", "nom": "Peurunvan", "precision": "1941"},
+    {"id": "peurunvan_amenage", "nom": "Peurunvan aménagé", "precision": ""}
+  ],
+  "paires": [
+    {
+      "graphies": ["vannetais", "klt"],
+      "regles": "rules_vannetais_klt.json",
+      "lexique": "lexicon_vannetais_klt.json"
+    },
+    {
+      "graphies": ["vannetais", "peurunvan"],
+      "sens": ["vers_peurunvan"],
+      "regles": "rules_vannetais_peurunvan.json",
+      "lexique": "lexicon_vannetais_peurunvan.json",
+      "provisoire": true
+    },
+    {
+      "graphies": ["peurunvan_amenage", "peurunvan"],
+      "regles": "rules_peurunvan-amenage_peurunvan.json",
+      "lexique": "lexicon_peurunvan-amenage_peurunvan.json",
+      "provisoire": true
+    }
+  ],
+  "variantes_dialectales": "variantes_dialectales.json"
+}

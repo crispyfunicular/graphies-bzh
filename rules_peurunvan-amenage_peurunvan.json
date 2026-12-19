@@ -1,0 +1,71 @@
+{
+  "description": "Couche graphémique : peurunvan aménagé <-> peurunvan. Même format que rules_vannetais_klt.json : règles appliquées dans l'ordre, mot par mot, après le lexique (lexicon_peurunvan-amenage_peurunvan.json). Hypothèses tirées d'un paragraphe d'exemple, à confirmer ou à corriger.",
+  "vers_peurunvan": [
+    {
+      "id": "AP-aad",
+      "nom": "-aad final → -aat",
+      "motif": "aad$",
+      "remplacement": "aat",
+      "source": "ajout",
+      "note": "lakaad → lakaat."
+    },
+    {
+      "id": "AP-ind",
+      "nom": "-ind final → -int",
+      "motif": "ind$",
+      "remplacement": "int",
+      "source": "ajout",
+      "note": "tapind → tapint."
+    },
+    {
+      "id": "AP-w",
+      "nom": "w entre voyelles → v",
+      "motif": "(?<=[aâàeéèêëiîïoôöuùûüy])w(?=[aâàeéèêëiîïoôöuùûüy])",
+      "remplacement": "v",
+      "source": "ajout",
+      "note": "skriwer → skriver."
+    },
+    {
+      "id": "AP-kw",
+      "nom": "w après k, devant voyelle → ou",
+      "motif": "(?<=k)w(?=[aâàeéèêëiîïoôöuùûüy])",
+      "remplacement": "ou",
+      "source": "ajout",
+      "note": "skwer → skouer."
+    }
+  ],
+  "vers_peurunvan_amenage": [
+    {
+      "id": "PA-aat",
+      "nom": "-aat final → -aad",
+      "motif": "aat$",
+      "remplacement": "aad",
+      "source": "ajout",
+      "note": "lakaat → lakaad."
+    },
+    {
+      "id": "PA-int",
+      "nom": "-int final → -ind",
+      "motif": "int$",
+      "remplacement": "ind",
+      "source": "ajout",
+      "note": "tapint → tapind."
+    },
+    {
+      "id": "PA-v",
+      "nom": "v entre voyelles → w",
+      "motif": "(?<=[aâàeéèêëiîïoôöuùûüy])v(?=[aâàeéèêëiîïoôöuùûüy])",
+      "remplacement": "w",
+      "source": "ajout",
+      "note": "skriver → skriwer."
+    },
+    {
+      "id": "PA-kou",
+      "nom": "ou après k, devant voyelle → w",
+      "motif": "(?<=k)ou(?=[aâàeéèêëiîïoôöuùûüy])",
+      "remplacement": "w",
+      "source": "ajout",
+      "note": "skouer → skwer."
+    }
+  ]
+}

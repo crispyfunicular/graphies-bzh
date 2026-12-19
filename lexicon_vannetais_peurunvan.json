@@ -1,0 +1,48 @@
+{
+  "description": "Couche lexicale : vannetais (graphie Herrieu / Dihunamb) -> peurunvan, dans ce sens seulement. Même format que lexicon_vannetais_klt.json : consulté avant les règles de rules_vannetais_peurunvan.json, formes mutées reconnues. Les formes dialectales (get, aveid…) ne sont pas ici : elles sont dans variantes_dialectales.json. Hypothèses tirées de quelques exemples, à confirmer ou à corriger.",
+  "mots": [
+    {"vannetais": "mar", "peurunvan": "ma", "categorie": "mot-outil", "source": "ajout", "note": "« si ». « mar a » est une variante dialectale (voir expressions)."},
+    {"vannetais": "de", "peurunvan": "da", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "en", "peurunvan": "an", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "er", "peurunvan": "ar", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "el", "peurunvan": "al", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "ou", "peurunvan": "o", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "ind", "peurunvan": "int", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "doh", "peurunvan": "ouzh", "categorie": "mot-outil", "source": "ajout"},
+    {"vannetais": "eh", "peurunvan": "ez", "categorie": "particule verbale", "source": "ajout"},
+
+    {"vannetais": "rah", "peurunvan": "razh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "breih", "peurunvan": "breizh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "koh", "peurunvan": "kozh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "kah", "peurunvan": "kazh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "kreih", "peurunvan": "kreizh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "peh", "peurunvan": "pezh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "nerh", "peurunvan": "nerzh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "porh", "peurunvan": "porzh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "ehomm", "peurunvan": "ezhomm", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "yeh", "peurunvan": "yezh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "yeheu", "peurunvan": "yezhoù", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "barregeh", "peurunvan": "barregezh", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "rannyehel", "peurunvan": "rannyezhel", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "brehoneg", "peurunvan": "brezhoneg", "categorie": "zh < th", "source": "ajout"},
+    {"vannetais": "a-barh", "peurunvan": "e-barzh", "categorie": "zh < th", "source": "ajout"},
+
+    {"vannetais": "klah", "peurunvan": "klask", "categorie": "métathèse", "source": "ajout"},
+    {"vannetais": "rein", "peurunvan": "reiñ", "categorie": "nasalisation finale", "source": "ajout"},
+    {"vannetais": "lakat", "peurunvan": "lakaat", "source": "ajout"},
+    {"vannetais": "eùé", "peurunvan": "ivez", "categorie": "diacritiques", "source": "ajout"},
+    {"vannetais": "anehé", "peurunvan": "anezhe", "categorie": "préposition conjuguée", "source": "ajout"},
+    {"vannetais": "alhuéieu", "peurunvan": "alc'hwezioù", "source": "ajout"},
+    {"vannetais": "skwér", "peurunvan": "skouer", "categorie": "diacritiques", "source": "ajout"},
+    {"vannetais": "yehed", "peurunvan": "yec'hed", "categorie": "h = c'h (intervocalique)", "source": "ajout"},
+    {"vannetais": "pehed", "peurunvan": "pec'hed", "categorie": "h = c'h (intervocalique)", "source": "ajout"},
+    {"vannetais": "deu", "peurunvan": "daou", "categorie": "numéral", "source": "ajout"},
+    {"vannetais": "geller", "peurunvan": "geller", "categorie": "h = c'h (mutation)", "source": "ajout", "note": "Forme de base de heller = c'heller : sert à reconnaître la mutation."},
+    {"vannetais": "gellant", "peurunvan": "gellont", "source": "ajout"},
+    {"vannetais": "guirioné", "peurunvan": "gwirionez", "source": "ajout"}
+  ],
+  "expressions": [
+    {"vannetais": "dre skwér", "peurunvan": "da skouer", "source": "ajout"},
+    {"vannetais": "mar a", "peurunvan": "mar a", "source": "ajout", "note": "Variante dialectale de « meur a », gardée telle quelle : sans cette entrée, mar deviendrait ma (« si »)."}
+  ]
+}

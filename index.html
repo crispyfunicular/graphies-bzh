@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vannetais ↔ KLT : convertisseur orthographique du breton</title>
-<meta name="description" content="Convertir un texte breton de la graphie vannetaise (Herrieu / Dihunamb) en KLT (1908), et inversement.">
+<title>Convertisseur de graphies du breton : vannetais, KLT, peurunvan</title>
+<meta name="description" content="Convertir un texte breton d’une graphie à une autre : vannetais (Herrieu / Dihunamb), KLT (1908), peurunvan et peurunvan aménagé, en signalant les variantes dialectales.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="page.js"></script>
 </head>
 <body>
 <main>
   <header>
-    <h1>Vannetais ↔ KLT</h1>
-    <p>Conversion orthographique du breton entre la graphie vannetaise (Herrieu / <i>Dihunamb</i>) et le KLT (1908). <a href="fonctionnement.html">Comment ça marche ?</a> · <a href="etat-art.html">État de l’art</a></p>
+    <h1>Graphies du breton</h1>
+    <p>Conversion orthographique du breton entre la graphie vannetaise (Herrieu / <i>Dihunamb</i>), le KLT (1908), le peurunvan (1941) et le peurunvan aménagé, avec les variantes dialectales signalées. <a href="fonctionnement.html">Comment ça marche ?</a> · <a href="etat-art.html">État de l’art</a></p>
   </header>
 
   <p id="etat" role="status">Chargement des données…</p>
@@ -34,33 +34,47 @@
         <span class="graphie">KLT</span>
         <span class="texte" lang="br">Da skwer, gant labour e c'heller klask an diforc'hiou.</span>
       </button>
+      <button type="button" class="exemple" data-de="peurunvan">
+        <span class="graphie">Peurunvan</span>
+        <span class="texte" lang="br">Ma skriver un destennig, da skouer, evit kompren pep unan.</span>
+      </button>
+      <button type="button" class="exemple" data-de="peurunvan_amenage">
+        <span class="graphie">Peurunvan aménagé</span>
+        <span class="texte" lang="br">Da skwer, ged labour e tapind ar varregezh.</span>
+      </button>
     </div>
 
     <div class="volets">
       <div class="volet">
         <div class="entete">
-          <label for="entree" class="nom" id="nom-source"></label>
+          <select id="choix-source" class="nom" aria-label="Graphie du texte à convertir"></select>
         </div>
-        <textarea id="entree" lang="br" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <textarea id="entree" lang="br" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Texte à convertir"></textarea>
       </div>
 
       <button id="inverser" type="button" title="Inverser le sens" aria-label="Inverser le sens de conversion">⇄</button>
 
       <div class="volet">
         <div class="entete">
-          <span class="nom" id="nom-cible"></span>
+          <select id="choix-cible" class="nom" aria-label="Graphie du résultat"></select>
           <button id="copier" type="button">Copier</button>
         </div>
         <div id="sortie" class="sortie" lang="br" tabindex="0" role="textbox"
-             aria-readonly="true" aria-multiline="true" aria-labelledby="nom-cible"></div>
+             aria-readonly="true" aria-multiline="true" aria-label="Texte converti"></div>
       </div>
     </div>
 
+    <p id="provisoire" class="note" hidden>Conversion expérimentale : les règles et le lexique de cette paire restent à valider.</p>
+
     <div class="options">
-      <label><input type="checkbox" id="surligner" checked> Surligner les mots modifiés</label>
+      <div class="cases">
+        <label><input type="checkbox" id="surligner" checked> Surligner les mots modifiés</label>
+        <label id="case-remplacer"><input type="checkbox" id="remplacer"> Remplacer les variantes dialectales par la forme courante</label>
+      </div>
       <span class="legende" aria-hidden="true">
         <span class="modifie">mot modifié</span>
         <span class="ambigu">plusieurs formes possibles</span>
+        <span class="dialecte">variante dialectale</span>
       </span>
     </div>
 

@@ -1,0 +1,9 @@
+{
+  "description": "Couche lexicale : peurunvan aménagé <-> peurunvan. Même format que lexicon_vannetais_klt.json : consulté avant les règles de rules_peurunvan-amenage_peurunvan.json. Les formes dialectales (ged, aweid…) ne sont pas ici : elles sont dans variantes_dialectales.json. Hypothèses tirées d'un paragraphe d'exemple, à confirmer ou à corriger.",
+  "mots": [
+    {"peurunvan_amenage": "peb", "peurunvan": "pep", "source": "ajout"},
+    {"peurunvan_amenage": "a-barzh", "peurunvan": "e-barzh", "source": "ajout"},
+    {"peurunvan_amenage": "ewid", "peurunvan": "evit", "categorie": "mot-outil", "source": "ajout"},
+    {"peurunvan_amenage": "gand", "peurunvan": "gant", "categorie": "mot-outil", "source": "ajout"}
+  ]
+}

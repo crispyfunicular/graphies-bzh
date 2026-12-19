@@ -1,0 +1,68 @@
+{
+  "description": "Couche graphémique : vannetais (graphie Herrieu / Dihunamb) -> peurunvan, dans ce sens seulement. Même format que rules_vannetais_klt.json : règles appliquées dans l'ordre, mot par mot, après le lexique (lexicon_vannetais_peurunvan.json). Hypothèses tirées de quelques exemples, à confirmer ou à corriger.",
+  "vers_peurunvan": [
+    {
+      "id": "VP-û",
+      "nom": "û, ù → v",
+      "motif": "[ûù]",
+      "remplacement": "v",
+      "source": "ajout",
+      "note": "skriùer → skriver. Placée avant VP-eu, qui écrit un ù."
+    },
+    {
+      "id": "VP-rh",
+      "nom": "h après r → c'h",
+      "motif": "(?<=r)h",
+      "remplacement": "c'h",
+      "source": "ajout",
+      "note": "diforhieu → diforc'hioù. Les mots où ce h vient d'un ancien th (nerh → nerzh, porh → porzh) sont dans le lexique."
+    },
+    {
+      "id": "VP-h-final",
+      "nom": "h final après voyelle → c'h",
+      "motif": "(?<=[aâàeéèêëiîïoôöuùûüy])h$",
+      "remplacement": "c'h",
+      "source": "ajout",
+      "note": "deh → dec'h. Les h issus d'un ancien th (rah → razh, breih → breizh) sont dans le lexique."
+    },
+    {
+      "id": "VP-eu",
+      "nom": "pluriel -eu, -ieu → -où, -ioù",
+      "motif": "eu$",
+      "remplacement": "où",
+      "source": "ajout",
+      "note": "penneu → pennoù, diforhieu → diforc'hioù."
+    },
+    {
+      "id": "VP-é-final",
+      "nom": "é final après voyelle et consonne → ez",
+      "motif": "(?<=[aâàeéèêëiîïoôöuùûüy][bcdfghjklmnñpqrstvwxzż])é$",
+      "remplacement": "ez",
+      "source": "ajout",
+      "note": "digaré → digarez."
+    },
+    {
+      "id": "VP-é",
+      "nom": "é → e",
+      "motif": "é",
+      "remplacement": "e",
+      "source": "ajout",
+      "note": "hé → he."
+    },
+    {
+      "id": "VP-è",
+      "nom": "è → e",
+      "motif": "è",
+      "remplacement": "e",
+      "source": "ajout"
+    }
+  ],
+  "mutations": {
+    "_commentaire": "Initiales mutées propres à la graphie vannetaise, en plus des mutations communes. radicale_cible : initiale non mutée dans la graphie cible, quand elle diffère (gu vannetais, gw peurunvan). hu passe avant h : huirioné = hu + irioné.",
+    "vers_peurunvan": [
+      {"initiale_source": "hu", "initiale_cible": "w", "radicale": "gu", "radicale_cible": "gw", "nom": "adoucissement gw → w (hu vannetais)"},
+      {"initiale_source": "h", "initiale_cible": "c'h", "radicale": "k", "nom": "spirantisation k → c'h (h vannetais)"},
+      {"initiale_source": "h", "initiale_cible": "c'h", "radicale": "g", "nom": "adoucissement g → c'h (h vannetais)"}
+    ]
+  }
+}

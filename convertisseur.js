@@ -1,22 +1,29 @@
 /**
- * convertisseur.js – conversion orthographique du breton : vannetais ↔ KLT
+ * convertisseur.js – conversion orthographique du breton entre deux graphies
  *
- * Moteur de la page web : portage en JavaScript de correspondance.py, avec les
- * mêmes données (rules_vannetais_klt.json, lexicon_vannetais_klt.json), le même
- * algorithme et les mêmes résultats. Toute modification de l'algorithme doit être
- * faite dans les deux fichiers ; tests_vannetais_klt.json sert aux deux (node tests.js).
+ * Moteur de la page web. Pour vannetais ↔ KLT, c'est un portage en JavaScript de
+ * correspondance.py, avec les mêmes données (rules_vannetais_klt.json,
+ * lexicon_vannetais_klt.json), le même algorithme et les mêmes résultats : toute
+ * modification de l'algorithme doit être faite dans les deux fichiers, et
+ * tests_vannetais_klt.json sert aux deux (node tests.js).
+ *
+ * Le moteur JavaScript accepte en plus n'importe quelle paire de graphies décrite
+ * dans graphies.json, des mutations dont l'initiale non mutée diffère d'une graphie
+ * à l'autre (radicale_cible) et les variantes dialectales (variantes_dialectales.json).
+ * Ces ajouts ne changent rien aux résultats de vannetais ↔ KLT.
  *
  * Les motifs des règles sont écrits en syntaxe Python : regexPythonVersJs les
  * traduit en JavaScript.
  *
  * Usage :
- *     const convertisseur = creerConvertisseur(regles, lexique);  // objets JSON lus
+ *     const convertisseur = creerConvertisseur(regles, lexique);  // vannetais ↔ KLT
+ *     const autre = creerConvertisseur(regles, lexique, { graphies: ["vannetais", "peurunvan"],
+ *                                                         sens: ["vers_peurunvan"], variantes });
  *     const { texte, resultats, segments } = convertisseur.convertir("get labour", "vannetais");
  */
 
 const APOSTROPHES = "'’ʼ";
 const APOSTROPHES_TYPO = APOSTROPHES.slice(1);
-const GRAPHIES = ["vannetais", "klt"];
 
 // Une lettre : équivalent de [^\W\d_] en Python.
 const LETTRE = "[\\p{L}\\p{Nl}\\p{No}]";
@@ -27,7 +34,8 @@ const MOT = new RegExp(
   `(?:[cC][${APOSTROPHES}][hH]|${LETTRE})+(?:[-‐‑](?:[cC][${APOSTROPHES}][hH]|${LETTRE})+)*`, "gu");
 
 // Mutations consonantiques initiales :
-// [initiale mutée dans la source, initiale mutée dans la cible, initiale radicale, nom]
+// [initiale mutée dans la source, initiale mutée dans la cible, initiale radicale, nom,
+//  initiale radicale dans la cible si elle diffère (facultatif)]
 const MUTATIONS_COMMUNES = [
   ["c'h", "c'h", "k", "spirantisation k → c'h"], ["c'h", "c'h", "g", "adoucissement g → c'h"],
   ["w", "w", "gw", "adoucissement gw → w"],
@@ -39,10 +47,6 @@ const MUTATIONS_COMMUNES = [
   ["p", "p", "b", "durcissement b → p"], ["t", "t", "d", "durcissement d → t"],
   ["k", "k", "g", "durcissement g → k"],
 ];
-
-export function autreGraphie(graphie) {
-  return graphie === "vannetais" ? "klt" : "vannetais";
-}
 
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -191,13 +195,14 @@ function creerExpression(source, cible, verbes = []) {
   return { source, cible, verbes, regex: new RegExp(`(?<!${LETTRE})${motif}(?!${LETTRE})`, "giu") };
 }
 
-function remplacerExpression(expr, m, convertirVerbe) {
+/** aposTexte : apostrophe typographique du texte, pour un mot qui n'en a pas. */
+function remplacerExpression(expr, m, convertirVerbe, aposTexte) {
   let sortie = expr.cible;
   if (m.groups && "verbe" in m.groups) {
     sortie = sortie.replaceAll("{verbe}", () => convertirVerbe(m.groups.verbe));
   }
   if (commenceParMajuscule(m[0])) sortie = majusculeInitiale(sortie);
-  const apos = [...m[0]].find((c) => APOSTROPHES_TYPO.includes(c));
+  const apos = [...m[0]].find((c) => APOSTROPHES_TYPO.includes(c)) ?? aposTexte;
   return apos ? sortie.replaceAll("'", apos) : sortie;
 }
 
@@ -214,11 +219,10 @@ function mutationsAvec(propres) {
 
 const liste = (x) => (Array.isArray(x) ? x : [x]);
 
-/** Étapes vannetais → KLT et KLT → vannetais, indexées par graphie source. */
-function creerEtapes(regles, lexique) {
+/** Une étape par sens de conversion ([source, cible]), indexées par graphie source. */
+function creerEtapes(regles, lexique, directions, fichierRegles) {
   const etapes = new Map();
-  for (const src of GRAPHIES) {
-    const cib = autreGraphie(src);
+  for (const [src, cib] of directions) {
     const sens = `vers_${cib}`;
     const actif = (e) => ["les_deux", sens].includes("sens" in e ? e.sens : "les_deux");
 
@@ -246,10 +250,12 @@ function creerEtapes(regles, lexique) {
     try {
       etape.regles = (regles[sens] ?? []).map(creerRegle);
     } catch (err) {
-      throw new Error(`rules_vannetais_klt.json : ${err.message}`);
+      throw new Error(`${fichierRegles} : ${err.message}`);
     }
     etape.mutations = mutationsAvec((regles.mutations?.[sens] ?? []).map(
-      (m) => [m.initiale_source, m.initiale_cible, m.radicale, m.nom]));
+      (m) => [m.initiale_source, m.initiale_cible, m.radicale, m.nom, m.radicale_cible]));
+    etape.source = src;
+    etape.cible = cib;
     etapes.set(src, etape);
   }
   return etapes;
@@ -276,12 +282,15 @@ function majusculeInitiale(texte) {
   return premier.toUpperCase() + texte.slice(premier.length);
 }
 
-/** Radicaux possibles d'une forme mutée : [radical, initiale mutée cible, initiale radicale, nom]. */
+/**
+ * Radicaux possibles d'une forme mutée :
+ * [radical, initiale mutée cible, initiale radicale dans la cible, nom].
+ */
 function demutations(forme, mutations) {
   const sortie = [];
-  for (const [muteeSrc, muteeCib, radicale, nom] of mutations) {
+  for (const [muteeSrc, muteeCib, radicale, nom, radicaleCible] of mutations) {
     if (forme.startsWith(muteeSrc) && forme.length > muteeSrc.length) {
-      sortie.push([radicale + forme.slice(muteeSrc.length), muteeCib, radicale, nom]);
+      sortie.push([radicale + forme.slice(muteeSrc.length), muteeCib, radicaleCible ?? radicale, nom]);
     }
   }
   return sortie;
@@ -391,10 +400,10 @@ function restaurerCasse(original, converti) {
 }
 
 /** Résultat pour un mot : { source, forme, alternatives, trace }. */
-function convertirMot(mot, etape) {
+function convertirMot(mot, etape, aposTexte = null) {
   const norm = normaliser(mot);
   const [forme, alternatives, trace] = convertirForme(norm, etape);
-  const apos = [...mot].find((c) => APOSTROPHES_TYPO.includes(c));
+  const apos = [...mot].find((c) => APOSTROPHES_TYPO.includes(c)) ?? aposTexte;
   const habiller = (f) => {
     f = restaurerCasse(mot, f);
     return apos ? f.replaceAll("'", apos) : f;
@@ -405,11 +414,15 @@ function convertirMot(mot, etape) {
 }
 
 /**
- * Expressions d'abord (protégées ensuite), puis conversion mot par mot.
- * Renvoie le texte converti, le détail par mot (resultats) et le texte découpé en
- * segments { texte, resultat } : resultat vaut null pour ce qui n'est pas un mot.
+ * Expressions d'abord (protégées ensuite), puis conversion mot par mot, puis
+ * repérage des variantes dialectales s'il y en a.
+ * Renvoie le texte converti, le détail par mot (resultats, dans l'ordre du texte) et
+ * le texte découpé en segments { texte, resultat } : resultat vaut null pour ce qui
+ * n'est pas un mot.
  */
-function appliquerEtape(texte, etape, marquerAmbiguites) {
+function appliquerEtape(texte, etape, { marquerAmbiguites, variantes, remplacerVariantes }) {
+  // Une apostrophe ajoutée à un mot qui n'en a pas prend la forme de celles du texte.
+  const aposTexte = [...texte].find((c) => APOSTROPHES_TYPO.includes(c)) ?? null;
   const resultats = [];
   let morceaux = [{ texte, protege: false, resultat: null }];
   for (const expr of etape.expressions) {
@@ -422,7 +435,7 @@ function appliquerEtape(texte, etape, marquerAmbiguites) {
       const t = morceau.texte;
       let debut = 0;
       for (const m of t.matchAll(expr.regex)) {
-        const cible = remplacerExpression(expr, m, (v) => convertirMot(v, etape).forme);
+        const cible = remplacerExpression(expr, m, (v) => convertirMot(v, etape, aposTexte).forme, aposTexte);
         const resultat = { source: m[0], forme: cible, alternatives: [],
                            trace: [`expression : ${expr.source} → ${expr.cible}`] };
         resultats.push(resultat);
@@ -444,7 +457,7 @@ function appliquerEtape(texte, etape, marquerAmbiguites) {
     const t = morceau.texte;
     let debut = 0;
     for (const m of t.matchAll(MOT)) {
-      const resultat = convertirMot(m[0], etape);
+      const resultat = convertirMot(m[0], etape, aposTexte);
       resultats.push(resultat);
       if (m.index > debut) segments.push({ texte: t.slice(debut, m.index), resultat: null });
       const forme = marquerAmbiguites && resultat.alternatives.length
@@ -455,21 +468,165 @@ function appliquerEtape(texte, etape, marquerAmbiguites) {
     }
     if (debut < t.length) segments.push({ texte: t.slice(debut), resultat: null });
   }
-  return { texte: segments.map((s) => s.texte).join(""), resultats, segments };
+  // La forme courante des variantes est écrite dans une graphie : on ne peut la mettre
+  // à la place d'une variante que si la conversion part de cette graphie ou y mène.
+  const remplacer = Boolean(remplacerVariantes && variantes
+    && [etape.source, etape.cible].includes(variantes.graphieCourante));
+  const finaux = variantes
+    ? annoterVariantes(segments, { etape, variantes, remplacer, aposTexte })
+    : segments;
+  return { texte: finaux.map((s) => s.texte).join(""), resultats: finaux.filter((s) => s.resultat).map((s) => s.resultat), segments: finaux };
+}
+
+
+// ═════════════════════════════════════════════════════════════════════════════
+// VARIANTES DIALECTALES
+// ═════════════════════════════════════════════════════════════════════════════
+
+// Entre deux mots d'une variante de plusieurs mots : des espaces, ou une apostrophe (d'o lenn).
+const SEPARATEUR_GROUPE = new RegExp(`^(?:[^\\S\\n]+|[${APOSTROPHES}])$`, "u");
+
+/** Prépare la liste des variantes dialectales (objet JSON lu). */
+export function creerVariantes(donnees) {
+  const formes = new Map();
+  for (const v of donnees.variantes ?? []) {
+    formes.set(normaliser(v.forme).replace(/\s+/g, " "), v);
+  }
+  return { graphieCourante: donnees.graphie_courante, formes };
+}
+
+/** Variante dialectale d'une forme normalisée, telle quelle ou sous sa forme non mutée. */
+function chercherVariante(forme, etape, variantes) {
+  if (variantes.formes.has(forme)) return { variante: variantes.formes.get(forme), mutation: null };
+  for (const [radical, mutee, initiale, nom] of demutations(forme, etape.mutations)) {
+    if (radical.length >= 3 && variantes.formes.has(radical)) {
+      return { variante: variantes.formes.get(radical), mutation: { mutee, initiale, nom } };
+    }
+  }
+  return null;
 }
 
 /**
- * Prépare la conversion à partir des deux fichiers JSON (déjà lus).
+ * Résultat annoté de sa variante ; avec remplacer, la forme courante prend sa place,
+ * convertie si la conversion part de la graphie de cette forme.
+ */
+function annoter({ texte, resultat }, { variante, mutation }, partie, { etape, variantes, remplacer, aposTexte }) {
+  const dialecte = { forme: variante.forme, courante: variante.courante, aire: variante.aire,
+                     source: variante.source, remplace: false };
+  if (!remplacer) return { texte, resultat: { ...resultat, dialecte } };
+
+  let courante = normaliser(variante.courante);
+  if (etape.source === variantes.graphieCourante) {
+    courante = courante.split(" ").map((m) => convertirForme(m, etape)[0]).join(" ");
+  }
+  if (mutation && courante.startsWith(mutation.initiale)) {
+    courante = mutation.mutee + courante.slice(mutation.initiale.length);
+  }
+  let forme = courante;
+  if (partie !== null) {  // une partie d'un composé : on ne remplace qu'elle
+    const parties = normaliser(resultat.forme).split("-");
+    if (parties.length !== normaliser(resultat.source).split("-").length) {
+      return { texte, resultat: { ...resultat, dialecte } };
+    }
+    parties[partie] = courante;
+    forme = parties.join("-");
+  }
+  forme = restaurerCasse(resultat.source, forme);
+  const apos = [...resultat.source].find((c) => APOSTROPHES_TYPO.includes(c)) ?? aposTexte;
+  if (apos) forme = forme.replaceAll("'", apos);
+  dialecte.remplace = true;
+  return {
+    texte: forme,
+    resultat: { ...resultat, forme, alternatives: [], dialecte,
+                trace: [...resultat.trace, `variante dialectale remplacée par la forme courante : ${variante.courante}`] },
+  };
+}
+
+/**
+ * Repère les variantes dialectales : groupes de 3 puis 2 mots séparés par des espaces
+ * ou une apostrophe,
+ * puis mots seuls, puis parties d'un composé. Les mots d'un groupe sont réunis en un
+ * seul segment.
+ */
+function annoterVariantes(segments, contexte) {
+  const { etape, variantes } = contexte;
+  const sortie = [];
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    if (!seg.resultat) {
+      sortie.push(seg);
+      continue;
+    }
+    let groupe = null;
+    for (let n = 3; n >= 2 && !groupe; n--) {
+      const morceaux = segments.slice(i, i + 2 * n - 1);
+      if (morceaux.length < 2 * n - 1) continue;
+      const lies = morceaux.every((s, k) => (k % 2 === 0
+        ? s.resultat
+        : !s.resultat && SEPARATEUR_GROUPE.test(s.texte)));
+      if (!lies) continue;
+      const source = morceaux.map((s) => (s.resultat ? s.resultat.source : s.texte)).join("");
+      const trouve = chercherVariante(normaliser(source).replace(/\s+/g, " "), etape, variantes);
+      if (trouve) groupe = { morceaux, source, trouve };
+    }
+    if (groupe) {
+      const { morceaux, source, trouve } = groupe;
+      const resultat = {
+        source,
+        forme: morceaux.map((s) => (s.resultat ? s.resultat.forme : s.texte)).join(""),
+        alternatives: [],
+        trace: morceaux.flatMap((s) => (s.resultat ? s.resultat.trace : [])),
+      };
+      sortie.push(annoter({ texte: morceaux.map((s) => s.texte).join(""), resultat }, trouve, null, contexte));
+      i += morceaux.length - 1;
+      continue;
+    }
+    const norm = normaliser(seg.resultat.source);
+    let trouve = chercherVariante(norm, etape, variantes);
+    let partie = null;
+    if (!trouve && norm.includes("-")) {
+      const parties = norm.split("-");
+      partie = parties.findIndex((p) => chercherVariante(p, etape, variantes));
+      trouve = partie >= 0 ? chercherVariante(parties[partie], etape, variantes) : null;
+    }
+    sortie.push(trouve ? annoter(seg, trouve, partie, contexte) : seg);
+  }
+  return sortie;
+}
+
+
+// ═════════════════════════════════════════════════════════════════════════════
+// POINT D'ENTRÉE
+// ═════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Prépare la conversion entre deux graphies à partir des fichiers JSON (déjà lus).
+ * Options : graphies (les deux ids, vannetais et klt par défaut), sens (liste des sens
+ * disponibles, vers_<graphie> ; les deux par défaut), variantes (résultat de
+ * creerVariantes), fichierRegles (nom affiché dans les messages d'erreur).
  * Lève une erreur si une règle ou une expression est invalide.
  */
-export function creerConvertisseur(regles, lexique) {
-  const etapes = creerEtapes(regles, lexique);
+export function creerConvertisseur(regles, lexique, options = {}) {
+  const { graphies = ["vannetais", "klt"], sens = null, variantes = null,
+          fichierRegles = "rules_vannetais_klt.json" } = options;
+  const [a, b] = graphies;
+  const directions = [[a, b], [b, a]].filter(([, cib]) => !sens || sens.includes(`vers_${cib}`));
+  const etapes = creerEtapes(regles, lexique, directions, fichierRegles);
   return {
-    /** Convertit un texte de la graphie source vers l'autre graphie. */
-    convertir(texte, source, marquerAmbiguites = false) {
+    graphies,
+    /** Sens disponibles : [[source, cible], …]. */
+    directions,
+    /**
+     * Convertit un texte de la graphie source vers l'autre graphie de la paire.
+     * Options : marquerAmbiguites ({a|b} dans le texte), remplacerVariantes (forme
+     * courante à la place des variantes dialectales, quand la conversion part de la
+     * graphie de cette forme ou y mène).
+     */
+    convertir(texte, source, options = {}) {
       const etape = etapes.get(source);
-      if (!etape) throw new Error(`Graphie inconnue : ${source}`);
-      return appliquerEtape(texte.normalize("NFC"), etape, marquerAmbiguites);
+      if (!etape) throw new Error(`Pas de conversion depuis cette graphie : ${source}`);
+      const { marquerAmbiguites = false, remplacerVariantes = false } = options;
+      return appliquerEtape(texte.normalize("NFC"), etape, { marquerAmbiguites, variantes, remplacerVariantes });
     },
   };
 }

@@ -1,0 +1,35 @@
+{
+  "description": "Variantes dialectales, valables pour toutes les paires. La page les signale dans le texte converti, avec leur aire et leur forme courante, et peut les remplacer par la forme courante quand la conversion part de la graphie de cette forme (graphie_courante) ou y mène. Les formes mutées sont reconnues (honzeu → konzeu).",
+  "champs": {
+    "forme": "forme dialectale, telle qu'on la trouve dans le texte source (un ou plusieurs mots)",
+    "courante": "forme courante correspondante, dans la graphie_courante",
+    "aire": "aire dialectale",
+    "source": "liste (liste de référence du projet) ou ajout (à valider)"
+  },
+  "graphie_courante": "peurunvan",
+  "variantes": [
+    {"forme": "ag", "courante": "eus", "aire": "Gwened", "source": "liste"},
+    {"forme": "anezhe", "courante": "anezho", "aire": "Gwened", "source": "liste"},
+    {"forme": "àr", "courante": "war", "aire": "Gwened", "source": "liste"},
+    {"forme": "aweid", "courante": "evit", "aire": "Gwened", "source": "liste"},
+    {"forme": "èl", "courante": "evel", "aire": "Gwened", "source": "liste"},
+    {"forme": "ged", "courante": "gant", "aire": "Gwened", "source": "liste"},
+    {"forme": "mar a", "courante": "meur a", "aire": "Gwened-Uhel", "source": "liste"},
+    {"forme": "razh", "courante": "rac'h", "aire": "Gwened", "source": "liste"},
+    {"forme": "vehe", "courante": "vefe", "aire": "Gwened", "source": "liste"},
+
+    {"forme": "aveid", "courante": "evit", "aire": "Gwened", "source": "ajout"},
+    {"forme": "aveit", "courante": "evit", "aire": "Gwened", "source": "ajout"},
+    {"forme": "get", "courante": "gant", "aire": "Gwened", "source": "ajout"},
+    {"forme": "anehé", "courante": "anezho", "aire": "Gwened", "source": "ajout"},
+    {"forme": "rah", "courante": "rac'h", "aire": "Gwened", "source": "ajout"},
+
+    {"forme": "eutru", "courante": "aotrou", "aire": "Gwened", "source": "ajout"},
+    {"forme": "donet", "courante": "dont", "aire": "Gwened", "source": "ajout"},
+    {"forme": "aters", "courante": "atersiñ", "aire": "Gwened", "source": "ajout"},
+    {"forme": "cherrein", "courante": "serriñ", "aire": "Gwened", "source": "ajout"},
+    {"forme": "deulegad", "courante": "daoulagad", "aire": "Gwened", "source": "ajout"},
+    {"forme": "konzeu", "courante": "komzoù", "aire": "Gwened", "source": "ajout"},
+    {"forme": "d'o lenn", "courante": "da lenn anezho", "aire": "Gwened", "source": "ajout"}
+  ]
+}

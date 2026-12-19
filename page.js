@@ -1,22 +1,24 @@
-// page.js – interface de la page web : charge les données, convertit pendant la
-// frappe, inverse le sens, propose des exemples, copie le résultat et affiche le
-// détail des modifications.
+// page.js – interface de la page web : charge les graphies et leurs données,
+// propose la graphie source et la graphie cible, convertit pendant la frappe,
+// inverse le sens, propose des exemples, copie le résultat et affiche le détail
+// des modifications et des variantes dialectales.
 
-import { autreGraphie, creerConvertisseur } from "./convertisseur.js";
-
-const LIBELLES = {
-  vannetais: { nom: "Vannetais", precision: "Herrieu / Dihunamb", consigne: "Tapez ou collez un texte en vannetais…" },
-  klt: { nom: "KLT", precision: "1908", consigne: "Tapez ou collez un texte en KLT…" },
-};
+import { creerConvertisseur, creerVariantes } from "./convertisseur.js";
 
 const $ = (id) => document.getElementById(id);
 const etat = $("etat");
 const entree = $("entree");
 const sortie = $("sortie");
 const copier = $("copier");
+const choixSource = $("choix-source");
+const choixCible = $("choix-cible");
+const remplacer = $("remplacer");
 
-let convertisseur;
+const graphies = new Map();  // id → { id, nom, precision }
+const sens = [];             // [{ source, cible, convertisseur, provisoire }]
+let graphieCourante = null;  // graphie de la forme courante des variantes dialectales
 let source = "vannetais";
+let cible = "klt";
 let texteConverti = "";
 
 async function chargerJson(fichier) {
@@ -36,40 +38,86 @@ function element(balise, texte, classe) {
   return el;
 }
 
-function afficherLibelles() {
-  for (const [id, graphie] of [["nom-source", source], ["nom-cible", autreGraphie(source)]]) {
-    const { nom, precision } = LIBELLES[graphie];
-    $(id).replaceChildren(nom, element("small", precision));
-  }
-  entree.placeholder = LIBELLES[source].consigne;
+const trouverSens = (de, vers) => sens.find((s) => s.source === de && s.cible === vers);
+
+/** « Vannetais (Herrieu / Dihunamb) » pour les menus. */
+function libelle(id) {
+  const { nom, precision } = graphies.get(id);
+  return precision ? `${nom} (${precision})` : nom;
+}
+
+/** « vannetais », « KLT », « peurunvan aménagé » dans une phrase. */
+function nomDansPhrase(id) {
+  const { nom } = graphies.get(id);
+  return nom === nom.toUpperCase() ? nom : nom[0].toLowerCase() + nom.slice(1);
+}
+
+/** Remplit les deux menus (cibles possibles depuis la source) et les réglages qui en dépendent. */
+function afficherChoix() {
+  const ordre = [...graphies.keys()];
+  const sources = ordre.filter((id) => sens.some((s) => s.source === id));
+  const cibles = ordre.filter((id) => trouverSens(source, id));
+  if (!cibles.includes(cible)) cible = cibles[0];
+
+  choixSource.replaceChildren(...sources.map((id) => new Option(libelle(id), id)));
+  choixCible.replaceChildren(...cibles.map((id) => new Option(libelle(id), id)));
+  choixSource.value = source;
+  choixCible.value = cible;
+  entree.placeholder = `Tapez ou collez un texte en ${nomDansPhrase(source)}…`;
+
+  const retour = trouverSens(cible, source);
+  $("inverser").disabled = !retour;
+  $("inverser").title = retour ? "Inverser le sens" : "Pas de conversion dans l’autre sens pour ces graphies";
+
+  // La forme courante des variantes est écrite dans une graphie : on ne peut la mettre
+  // à la place d'une variante que si la conversion part de cette graphie ou y mène.
+  const possible = [source, cible].includes(graphieCourante);
+  remplacer.disabled = !possible;
+  $("case-remplacer").title = possible ? ""
+    : `La forme courante est donnée en ${nomDansPhrase(graphieCourante)} : choisissez-le comme source ou comme cible.`;
+
+  $("provisoire").hidden = !trouverSens(source, cible).provisoire;
+}
+
+function texteVariante(d) {
+  return d.remplace
+    ? `Variante dialectale ${d.forme} (${d.aire}), remplacée par la forme courante`
+    : `Variante dialectale (${d.aire}) ; forme courante : ${d.courante}`;
 }
 
 /** Un morceau du texte converti : texte simple, ou mot mis en évidence. */
 function rendreSegment({ texte, resultat }) {
   const modifie = resultat && resultat.forme !== resultat.source;
   const ambigu = resultat && resultat.alternatives.length > 0;
-  if (!modifie && !ambigu) return document.createTextNode(texte);
-  const span = element("span", texte, [modifie && "modifie", ambigu && "ambigu"].filter(Boolean).join(" "));
-  span.title = `${resultat.source} → ${resultat.forme}`
-    + (ambigu ? `\nAussi possible : ${resultat.alternatives.join(", ")}` : "");
+  const dialecte = resultat?.dialecte;
+  if (!modifie && !ambigu && !dialecte) return document.createTextNode(texte);
+  const classes = [modifie && "modifie", ambigu && "ambigu", dialecte && "dialecte"].filter(Boolean);
+  const span = element("span", texte, classes.join(" "));
+  span.title = [
+    modifie && `${resultat.source} → ${resultat.forme}`,
+    ambigu && `Aussi possible : ${resultat.alternatives.join(", ")}`,
+    dialecte && texteVariante(dialecte),
+  ].filter(Boolean).join("\n");
   return span;
 }
 
-/** Même contenu que l'option --trace de correspondance.py. */
+/** Même contenu que l'option --trace de correspondance.py, plus les variantes dialectales. */
 function rendreDetail(resultats) {
   const vus = new Set();
   const items = [];
   for (const r of resultats) {
-    if ((r.forme === r.source && !r.alternatives.length && !r.trace.length) || vus.has(r.source)) continue;
+    const rien = r.forme === r.source && !r.alternatives.length && !r.trace.length && !r.dialecte;
+    if (rien || vus.has(r.source)) continue;
     vus.add(r.source);
     const li = element("li");
     li.append(element("strong", r.source), " → ", element("strong", r.forme));
     if (r.alternatives.length) {
       li.append(" ", element("span", `(aussi possible : ${r.alternatives.join(", ")})`, "alternatives"));
     }
-    if (r.trace.length) {
+    const lignes = [...(r.dialecte ? [texteVariante(r.dialecte)] : []), ...r.trace];
+    if (lignes.length) {
       const ul = element("ul");
-      ul.append(...r.trace.map((ligne) => element("li", ligne)));
+      ul.append(...lignes.map((ligne) => element("li", ligne)));
       li.append(ul);
     }
     items.push(li);
@@ -79,25 +127,29 @@ function rendreDetail(resultats) {
 }
 
 function convertir() {
-  const { texte, resultats, segments } = convertisseur.convertir(entree.value, source);
+  const { convertisseur } = trouverSens(source, cible);
+  const { texte, resultats, segments } = convertisseur.convertir(entree.value, source, {
+    remplacerVariantes: remplacer.checked && !remplacer.disabled,
+  });
   texteConverti = texte;
   sortie.replaceChildren(...segments.map(rendreSegment));
   rendreDetail(resultats);
 }
 
-/** Bouton d'exemple : règle le sens, remplit le texte et ouvre le détail des modifications. */
+/** Bouton d'exemple : règle la source, remplit le texte et ouvre le détail des modifications. */
 function essayerExemple(bouton) {
   source = bouton.dataset.de;
   entree.value = bouton.querySelector(".texte").textContent;
-  afficherLibelles();
+  afficherChoix();
   convertir();
   $("detail").open = true;
 }
 
 function inverser() {
-  source = autreGraphie(source);
+  if (!trouverSens(cible, source)) return;
+  [source, cible] = [cible, source];
   entree.value = texteConverti;
-  afficherLibelles();
+  afficherChoix();
   convertir();
   entree.focus();
 }
@@ -123,13 +175,29 @@ async function copierResultat() {
   }
 }
 
+/** graphies.json, puis les règles et le lexique de chaque paire et les variantes dialectales. */
+async function chargerDonnees() {
+  const config = await chargerJson("graphies.json");
+  for (const g of config.graphies) graphies.set(g.id, g);
+  const donneesVariantes = await chargerJson(config.variantes_dialectales);
+  const variantes = creerVariantes(donneesVariantes);
+  graphieCourante = variantes.graphieCourante;
+  const paires = await Promise.all(config.paires.map(async (p) => {
+    const [regles, lexique] = await Promise.all([chargerJson(p.regles), chargerJson(p.lexique)]);
+    return { p, convertisseur: creerConvertisseur(regles, lexique, {
+      graphies: p.graphies, sens: p.sens, variantes, fichierRegles: p.regles,
+    }) };
+  }));
+  for (const { p, convertisseur } of paires) {
+    for (const [de, vers] of convertisseur.directions) {
+      sens.push({ source: de, cible: vers, convertisseur, provisoire: Boolean(p.provisoire) });
+    }
+  }
+}
+
 async function demarrer() {
   try {
-    const [regles, lexique] = await Promise.all([
-      chargerJson("rules_vannetais_klt.json"),
-      chargerJson("lexicon_vannetais_klt.json"),
-    ]);
-    convertisseur = creerConvertisseur(regles, lexique);
+    await chargerDonnees();
   } catch (err) {
     if (location.protocol === "file:") return;  // l'aide affichée par index.html suffit
     etat.className = "erreur";
@@ -139,8 +207,11 @@ async function demarrer() {
 
   etat.hidden = true;
   $("outil").hidden = false;
-  afficherLibelles();
+  afficherChoix();
   entree.addEventListener("input", convertir);
+  choixSource.addEventListener("change", () => { source = choixSource.value; afficherChoix(); convertir(); });
+  choixCible.addEventListener("change", () => { cible = choixCible.value; afficherChoix(); convertir(); });
+  remplacer.addEventListener("change", convertir);
   $("inverser").addEventListener("click", inverser);
   for (const bouton of document.querySelectorAll(".exemple")) {
     bouton.addEventListener("click", () => essayerExemple(bouton));

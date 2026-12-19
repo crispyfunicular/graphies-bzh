@@ -88,13 +88,13 @@ class Expression:
             motif = motif.replace(re.escape("{verbe}"), f"(?P<verbe>{choix})")
         self.regex = re.compile(rf"(?<![^\W\d_]){motif}(?![^\W\d_])", re.IGNORECASE)
 
-    def remplacer(self, m: re.Match, convertir_verbe) -> str:
+    def remplacer(self, m: re.Match, convertir_verbe, apos_texte: str | None = None) -> str:
         sortie = self.cible
         if "verbe" in m.groupdict():
             sortie = sortie.replace("{verbe}", convertir_verbe(m.group("verbe")))
         if m.group()[0].isupper():
             sortie = sortie[0].upper() + sortie[1:]
-        apos = next((c for c in m.group() if c in APOSTROPHES[1:]), None)
+        apos = next((c for c in m.group() if c in APOSTROPHES[1:]), apos_texte)
         return sortie.replace("'", apos) if apos else sortie
 
 
@@ -307,10 +307,11 @@ def restaurer_casse(original: str, converti: str) -> str:
     return converti
 
 
-def convertir_mot(mot: str, etape: Etape) -> Resultat:
+def convertir_mot(mot: str, etape: Etape, apos_texte: str | None = None) -> Resultat:
+    """apos_texte : apostrophe typographique du texte, pour un mot qui n'en a pas."""
     norm = normaliser(mot)
     forme, alternatives, trace = convertir_forme(norm, etape)
-    apos = next((c for c in mot if c in APOSTROPHES[1:]), None)
+    apos = next((c for c in mot if c in APOSTROPHES[1:]), apos_texte)
 
     def habiller(f: str) -> str:
         f = restaurer_casse(mot, f)
@@ -324,6 +325,8 @@ def convertir_mot(mot: str, etape: Etape) -> Resultat:
 
 def appliquer_etape(texte: str, etape: Etape, marquer_ambiguites: bool) -> tuple[str, list[Resultat]]:
     """Expressions d'abord (protégées ensuite), puis conversion mot par mot."""
+    # Une apostrophe ajoutée à un mot qui n'en a pas prend la forme de celles du texte.
+    apos_texte = next((c for c in texte if c in APOSTROPHES[1:]), None)
     resultats: list[Resultat] = []
     morceaux = [(texte, False)]  # (texte, déjà converti par une expression)
     for expr in etape.expressions:
@@ -334,7 +337,7 @@ def appliquer_etape(texte: str, etape: Etape, marquer_ambiguites: bool) -> tuple
                 continue
             debut = 0
             for m in expr.regex.finditer(t):
-                cible = expr.remplacer(m, lambda v: convertir_mot(v, etape).forme)
+                cible = expr.remplacer(m, lambda v: convertir_mot(v, etape, apos_texte).forme, apos_texte)
                 resultats.append(Resultat(m.group(), cible, [],
                                           [f"expression : {expr.source} → {expr.cible}"]))
                 suivants += [(t[debut:m.start()], False), (cible, True)]
@@ -343,7 +346,7 @@ def appliquer_etape(texte: str, etape: Etape, marquer_ambiguites: bool) -> tuple
         morceaux = suivants
 
     def remplacer(m: re.Match) -> str:
-        res = convertir_mot(m.group(), etape)
+        res = convertir_mot(m.group(), etape, apos_texte)
         resultats.append(res)
         if marquer_ambiguites and res.alternatives:
             return "{" + "|".join([res.forme, *res.alternatives]) + "}"

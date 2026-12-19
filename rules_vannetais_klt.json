@@ -10,6 +10,9 @@
     "source": "tableau (tableau_vannetais_KLT.md) ou ajout (à valider)",
     "note": "facultatif"
   },
+  "notes": {
+    "vers_vannetais": "Il y en a moins : les signes vannetais é, û, ù ne peuvent pas être restitués par une règle (un v du KLT peut correspondre à v ou à û). Seuls les mots du lexique les retrouvent."
+  },
   "vers_klt": [
     {
       "id": "VK-he",

@@ -23,6 +23,7 @@
     {"de": "klt", "entree": "e-barz an diforc'hiou", "attendu": "a-barh an diforhieu"},
     {"de": "klt", "entree": "da skwer, bloavez, meur a, ma", "attendu": "dre skwér, blead, mar, ma"},
     {"de": "vannetais", "entree": "bihan, deh", "attendu": "bihan, dec'h", "note": "h étymologique conservé, h final → c'h"},
-    {"de": "vannetais", "entree": "er hah, d'o zad", "attendu": "er c'haz, d'o zad", "note": "forme mutée ; d'o + mot hors de la liste des verbes"}
+    {"de": "vannetais", "entree": "er hah, d'o zad", "attendu": "er c'haz, d'o zad", "note": "forme mutée ; d'o + mot hors de la liste des verbes"},
+    {"de": "vannetais", "entree": "D’an deskidi, e heller", "attendu": "D’an deskidi, e c’heller"}
   ]
 }

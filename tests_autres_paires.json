@@ -1,0 +1,26 @@
+{
+  "description": "Cas de test des paires autres que vannetais ↔ KLT et des variantes dialectales, lancés par node tests.js (moteur de la page web seulement). Chaque cas donne la graphie source (de), la graphie cible (vers), le texte d'entrée, le résultat attendu et, facultatif, remplacer : true pour mettre la forme courante à la place des variantes dialectales.",
+  "tests": [
+    {"de": "peurunvan_amenage", "vers": "peurunvan", "entree": "Ma skriwer un destennig, da skwer.", "attendu": "Ma skriver un destennig, da skouer."},
+    {"de": "peurunvan_amenage", "vers": "peurunvan", "entree": "e tapind ar varregezh da lakaad peb unan", "attendu": "e tapint ar varregezh da lakaat pep unan"},
+    {"de": "peurunvan_amenage", "vers": "peurunvan", "entree": "ged labour, aweid kompren", "attendu": "ged labour, aveid kompren"},
+    {"de": "peurunvan_amenage", "vers": "peurunvan", "entree": "ged labour, aweid kompren", "attendu": "gant labour, evit kompren", "remplacer": true},
+    {"de": "peurunvan_amenage", "vers": "peurunvan", "entree": "Mar a feson, èl-se", "attendu": "Meur a feson, evel-se", "remplacer": true},
+
+    {"de": "peurunvan", "vers": "peurunvan_amenage", "entree": "Ma skriver, da skouer, gant labour evit kompren pep unan", "attendu": "Ma skriwer, da skwer, gand labour ewid kompren peb unan"},
+    {"de": "peurunvan", "vers": "peurunvan_amenage", "entree": "e tapint, da lakaat", "attendu": "e tapind, da lakaad"},
+    {"de": "peurunvan", "vers": "peurunvan_amenage", "entree": "ag ar brezhoneg ivez", "attendu": "eus ar brezhoneg iwez", "remplacer": true},
+
+    {"de": "vannetais", "vers": "peurunvan", "entree": "Dre skwér, get labour e heller klah an diforhieu.", "attendu": "Da skouer, get labour e c'heller klask an diforc'hioù."},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "Dre skwér, get labour e heller klah an diforhieu.", "attendu": "Da skouer, gant labour e c'heller klask an diforc'hioù.", "remplacer": true},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "Un digaré e vehe", "attendu": "Un digarez e vehe"},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "Un digaré e vehe", "attendu": "Un digarez e vefe", "remplacer": true},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "doh er huirioné", "attendu": "ouzh ar wirionez"},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "én hé honzeu", "attendu": "en he honzoù"},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "én hé honzeu", "attendu": "en he c'homzoù", "remplacer": true},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "d’o lenn rah", "attendu": "da lenn anezho rac’h", "remplacer": true},
+    {"de": "vannetais", "vers": "peurunvan", "entree": "d’an deskidi e heller", "attendu": "d’an deskidi e c’heller"},
+
+    {"de": "vannetais", "vers": "klt", "entree": "Mar a feson, get labour", "attendu": "Ma a feson, gant labour", "remplacer": true}
+  ]
+}

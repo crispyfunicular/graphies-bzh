@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonctionnement : convertisseur vannetais ↔ KLT</title>
-<meta name="description" content="Comment le convertisseur vannetais ↔ KLT transforme un texte : méthode symbolique fondée sur des règles, étapes, lexique et limites.">
+<title>Fonctionnement du convertisseur de graphies du breton</title>
+<meta name="description" content="Comment le convertisseur de graphies du breton transforme un texte : méthode symbolique fondée sur des règles, étapes, lexique de chaque paire de graphies, variantes dialectales et limites.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="fonctionnement.js"></script>
 </head>
@@ -14,12 +14,12 @@
 
   <header>
     <h1>Comment fonctionne la conversion</h1>
-    <p>Les règles à l’œuvre entre la graphie vannetaise (Herrieu / <i>Dihunamb</i>) et le KLT (1908), leur ordre d’application et leurs limites.</p>
+    <p>Les étapes de la conversion, les règles et le lexique de chaque paire de graphies, les variantes dialectales et les limites.</p>
   </header>
 
   <section>
     <h2>Une méthode symbolique</h2>
-    <p class="encadre">Le convertisseur applique des <strong>règles explicites</strong> et un <strong>lexique</strong>, établis à partir d’un tableau de correspondances entre les deux graphies. Ce n’est <strong>ni un modèle statistique ni un réseau de neurones</strong> : rien n’a été appris sur un corpus, aucune probabilité n’intervient.</p>
+    <p class="encadre">Le convertisseur applique des <strong>règles explicites</strong> et un <strong>lexique</strong>, établis pour chaque paire de graphies (pour le vannetais et le KLT, à partir d’un tableau de correspondances). Ce n’est <strong>ni un modèle statistique ni un réseau de neurones</strong> : rien n’a été appris sur un corpus, aucune probabilité n’intervient.</p>
     <p>Cette méthode a trois conséquences :</p>
     <ul>
       <li><strong>Le résultat est prévisible</strong> : un même texte donne toujours le même résultat.</li>
@@ -31,14 +31,15 @@
 
   <section>
     <h2>Les étapes</h2>
-    <p>Le texte passe par les étapes suivantes, toujours dans cet ordre.</p>
+    <p>Le texte passe par les étapes suivantes, toujours dans cet ordre. Les exemples portent sur le vannetais et le KLT ; les autres paires suivent les mêmes étapes avec leurs propres données.</p>
     <ol class="etapes">
       <li><strong>Normalisation.</strong> Les apostrophes (’ ʼ ') et les traits d’union sont uniformisés, et chaque mot est comparé en minuscules. Un « mot » est une suite de lettres : <i lang="br">c’h</i> y compte pour une seule lettre, et un composé à trait d’union (<i lang="br">a-barh</i>) reste un seul mot. La ponctuation et les chiffres ne changent pas.</li>
       <li><strong>Expressions de plusieurs mots.</strong> Le moteur repère d’abord les expressions du lexique : <i lang="br">dre skwér</i> ↔ <i lang="br">da skwer</i>. C’est la seule étape qui peut changer l’ordre des mots : <i lang="br">d’o lenn</i> ↔ <i lang="br">da lenn anezo</i>. Un passage converti n’est plus retouché ensuite.</li>
       <li><strong>Lexique.</strong> Chaque mot restant est cherché dans le lexique. S’il y figure, sa correspondance est retenue et <em>aucune règle ne s’applique</em>. C’est ainsi que sont traités les mots irréguliers : mots-outils (<i lang="br">get</i> → <i lang="br">gant</i>), prépositions conjuguées (<i lang="br">anehé</i> → <i lang="br">anezo</i>), géosynonymes (<i lang="br">blead</i> → <i lang="br">bloavez</i>), métathèses (<i lang="br">klah</i> → <i lang="br">klask</i>).</li>
       <li><strong>Radicaux.</strong> Sinon, le début du mot est comparé aux radicaux : <i lang="br">brehon-</i> → <i lang="br">brezon-</i> couvre <i lang="br">brehoneg</i> et ses dérivés. Les règles s’appliquent ensuite au reste du mot : <i lang="br">alhuéieu</i> → <i lang="br">alc’hwezieu</i> → <i lang="br">alc’hweziou</i>.</li>
       <li><strong>Règles.</strong> Les règles régulières s’appliquent dans l’ordre, chacune au résultat de la précédente : <i lang="br">diforhieu</i> → <i lang="br">diforc’hieu</i> (<i lang="br">h</i> après <i lang="br">r</i>) → <i lang="br">diforc’hiou</i> (pluriel). Une règle peut avoir des exceptions : <i lang="br">kafe</i> ne devient pas <i lang="br">kahe</i>. Un mot qu’aucune règle ne touche reste inchangé.</li>
-      <li><strong>Restitution.</strong> Les majuscules et l’apostrophe d’origine sont rétablies : <i lang="br">ALHUÉIEU</i> → <i lang="br">ALC’HWEZIOU</i>.</li>
+      <li><strong>Restitution.</strong> Les majuscules et l’apostrophe d’origine sont rétablies : <i lang="br">ALHUÉIEU</i> → <i lang="br">ALC’HWEZIOU</i>. Une apostrophe ajoutée à un mot qui n’en avait pas prend la forme de celles du texte : dans un texte écrit avec ’, <i lang="br">heller</i> devient <i lang="br">c’heller</i>.</li>
+      <li><strong>Variantes dialectales.</strong> Enfin, les mots et les groupes de mots de la liste des variantes dialectales sont signalés, et remplacés par leur forme courante si on le demande (voir plus bas).</li>
     </ol>
 
     <h3>Mutations, ambiguïtés et composés</h3>
@@ -54,14 +55,14 @@
     <h2>Un exemple pas à pas</h2>
     <div class="tableau">
       <table>
-        <thead><tr><th>Vannetais</th><th>KLT</th><th>Ce qui s’applique</th></tr></thead>
+        <thead><tr><th>Vannetais</th><th>KLT</th><th>Étape</th><th>Ce qui s’applique</th></tr></thead>
         <tbody>
-          <tr><td><i lang="br">Dre skwér</i></td><td><i lang="br">Da skwer</i></td><td>expression (étape 2)</td></tr>
-          <tr><td><i lang="br">get</i></td><td><i lang="br">gant</i></td><td>lexique : mot-outil</td></tr>
-          <tr><td><i lang="br">labour</i>, <i lang="br">e</i>, <i lang="br">an</i></td><td>inchangés</td><td>rien ne s’applique</td></tr>
-          <tr><td><i lang="br">heller</i></td><td><i lang="br">c’heller</i></td><td>lexique : le <i lang="br">h</i> vannetais note le <i lang="br">c’h</i> de mutation</td></tr>
-          <tr><td><i lang="br">klah</i></td><td><i lang="br">klask</i></td><td>lexique : métathèse, qu’aucune règle ne peut produire</td></tr>
-          <tr><td><i lang="br">diforhieu</i></td><td><i lang="br">diforc’hiou</i></td><td>absent du lexique : règle <code>VK-rh</code>, puis <code>VK-eu</code></td></tr>
+          <tr><td><i lang="br">Dre skwér</i></td><td><i lang="br">Da skwer</i></td><td>2</td><td>expression</td></tr>
+          <tr><td><i lang="br">get</i></td><td><i lang="br">gant</i></td><td>3</td><td>lexique : mot-outil</td></tr>
+          <tr><td><i lang="br">labour</i>, <i lang="br">e</i>, <i lang="br">an</i></td><td>inchangés</td><td>3&nbsp;à&nbsp;5</td><td>rien ne s’applique</td></tr>
+          <tr><td><i lang="br">heller</i></td><td><i lang="br">c’heller</i></td><td>3</td><td>lexique : le <i lang="br">h</i> vannetais note le <i lang="br">c’h</i> de mutation</td></tr>
+          <tr><td><i lang="br">klah</i></td><td><i lang="br">klask</i></td><td>3</td><td>lexique : métathèse, qu’aucune règle ne peut produire</td></tr>
+          <tr><td><i lang="br">diforhieu</i></td><td><i lang="br">diforc’hiou</i></td><td>5</td><td>absent du lexique : règle <code>VK-rh</code>, puis <code>VK-eu</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -70,37 +71,17 @@
 
   <section>
     <h2>Les règles et le lexique</h2>
-    <p>Les tableaux ci-dessous sont lus directement dans les fichiers de données du convertisseur : ils sont toujours à jour. Les correspondances marquées <span class="badge">à valider</span> ont été ajoutées après le tableau de référence.</p>
+    <p>Chaque paire de graphies a ses propres règles et son propre lexique. Les tableaux ci-dessous sont lus directement dans les fichiers de données du convertisseur : ils sont toujours à jour. Les correspondances marquées <span class="badge">à valider</span> sont des ajouts encore à confirmer.</p>
+    <p class="note">Le motif d’une règle est une expression régulière appliquée au mot : <code>$</code> marque la fin du mot, <code>(?&lt;=r)</code> signifie « précédé de <i lang="br">r</i> ».</p>
     <p id="etat-donnees" role="status">Chargement des tableaux…</p>
+    <div id="donnees" hidden></div>
+  </section>
 
-    <div id="donnees" hidden>
-      <p id="resume"></p>
-
-      <h3>Règles vers le KLT</h3>
-      <p class="note">Le motif est une expression régulière appliquée au mot : <code>$</code> marque la fin du mot, <code>(?&lt;=r)</code> signifie « précédé de <i lang="br">r</i> ».</p>
-      <div class="tableau" id="regles-klt"></div>
-
-      <h3>Règles vers le vannetais</h3>
-      <p class="note">Il y en a moins : les signes vannetais <i lang="br">é</i>, <i lang="br">û</i>, <i lang="br">ù</i> ne peuvent pas être restitués par une règle (un <i lang="br">v</i> du KLT peut correspondre à <i lang="br">v</i> ou à <i lang="br">û</i>). Seuls les mots du lexique les retrouvent.</p>
-      <div class="tableau" id="regles-vannetais"></div>
-
-      <h3>Mutations propres au vannetais</h3>
-      <div class="tableau" id="mutations"></div>
-
-      <h3>Lexique</h3>
-      <details>
-        <summary>Mots (<span id="nb-mots"></span>)</summary>
-        <div class="tableau" id="mots"></div>
-      </details>
-      <details>
-        <summary>Radicaux (<span id="nb-radicaux"></span>)</summary>
-        <div class="tableau" id="radicaux"></div>
-      </details>
-      <details>
-        <summary>Expressions (<span id="nb-expressions"></span>)</summary>
-        <div class="tableau" id="expressions"></div>
-      </details>
-    </div>
+  <section>
+    <h2>Les variantes dialectales</h2>
+    <p>Une même liste vaut pour toutes les paires. Chaque variante y figure avec sa forme courante, écrite en peurunvan, et son aire dialectale. Dans le texte converti, les variantes sont soulignées d’un trait de couleur ; au survol, une bulle donne l’aire et la forme courante, et « Détail des modifications » les reprend. Les formes mutées sont reconnues : <i lang="br">honzeu</i> est retrouvé sous <i lang="br">konzeu</i>.</p>
+    <p>La case « Remplacer les variantes dialectales par la forme courante » met la forme courante à leur place. Comme cette forme est écrite en peurunvan, la case ne sert que si la conversion part du peurunvan ou y mène.</p>
+    <div id="variantes"></div>
   </section>
 
   <section>
@@ -110,6 +91,7 @@
       <li><strong>Le lexique fait foi pour les mots irréguliers.</strong> Les règles ne connaissent pas l’histoire des mots. Le <i lang="br">h</i> vannetais issu d’un ancien <i lang="br">th</i> devient <i lang="br">z</i> en KLT (<i lang="br">rah</i> → <i lang="br">raz</i>), mais aucune règle ne peut le distinguer du <i lang="br">h</i> qui note <i lang="br">c’h</i> : sans son entrée au lexique, <i lang="br">rah</i> deviendrait <i lang="br">rac’h</i>.</li>
       <li><strong>Pas d’analyse de la phrase.</strong> Chaque mot est traité isolément, sans tenir compte de son sens ni de sa fonction. Un mot à plusieurs sens reçoit une forme par défaut, et les autres sont seulement signalées.</li>
       <li><strong>Réordonnancements limités.</strong> Seules les expressions listées changent l’ordre des mots. La tournure <i lang="br">d’o</i> + verbe ↔ <i lang="br">da</i> + verbe + <i lang="br">anezo</i> ne vaut que pour les verbes prévus (pour l’instant <i lang="br">lenn</i>), afin de ne pas toucher <i lang="br">d’o zad</i> (« à leur père »).</li>
+      <li><strong>Paires expérimentales.</strong> Les règles et le lexique des paires avec le peurunvan sont tirés de quelques exemples et restent à valider. Le vannetais se convertit vers le peurunvan, mais pas encore dans l’autre sens.</li>
       <li><strong>Couverture.</strong> Les données reprennent les correspondances du tableau de référence et quelques ajouts encore à valider. Les mots-outils absents du lexique ne sont pas convertis : l’article <i lang="br">er</i>, par exemple, reste <i lang="br">er</i>.</li>
     </ul>
     <p>Le résultat doit donc toujours être relu. Pour améliorer la conversion, il suffit d’enrichir le lexique et les règles, sans toucher au code.</p>
