@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du XML à la page : balisage et info-bulles</title>
+<meta name="description" content="Un texte breton annoté une seule fois en XML (graphie et variantes dialectales), obtenu à partir d’un document ordinaire, converti en HTML, puis affiché avec des info-bulles.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="doc balisage">
+  <a class="retour" href="index.html">← Retour au convertisseur</a>
+
+  <header>
+    <h1>Du XML à la page</h1>
+    <p>Un texte annoté une seule fois en XML, converti en HTML, puis affiché avec des info-bulles.</p>
+  </header>
+
+  <p>Le texte annoté est rangé dans un fichier XML : c’est la version de référence, celle qu’on corrige. Un programme en tire la page web ; il pourrait de la même façon en tirer un ePub avec des notes, ou le texte dans une autre graphie. La section <a href="#origine">D’où vient le XML</a> explique comment obtenir ce fichier à partir d’un document ordinaire.</p>
+  <p>L’exemple est un début de paragraphe en peurunvan aménagé. Les trois étapes s’enchaînent sur cette page : si l’on modifie le XML, le HTML et l’affichage suivent.</p>
+
+  <section>
+    <h2 id="titre-xml">1. Le texte annoté en XML</h2>
+    <p>Chaque mot annoté est placé dans un élément <code>&lt;w&gt;</code> (pour <i>word</i>), dont les attributs portent chacun une information :</p>
+    <ul>
+      <li><code>peurunvan</code> : la forme du mot en peurunvan, quand la graphie change (<i lang="br">skritur</i>) ;</li>
+      <li><code>aire</code> : l’aire dialectale, quand le mot est une variante (<i lang="br">stumm rannyezhel</i>) ;</li>
+      <li><code>courant</code> : la forme courante qui correspond à cette variante.</li>
+    </ul>
+    <p>Un mot peut porter les deux à la fois, comme <i lang="br">aweid</i>. Les autres mots restent du texte simple. Les noms des balises et des attributs sont libres : ceux-ci ne sont qu’un exemple.</p>
+    <textarea id="xml" class="code-xml" rows="9" spellcheck="false" aria-labelledby="titre-xml"></textarea>
+    <p class="actions"><span id="etat-xml" role="status"></span> <button type="button" id="retablir" class="discret">Rétablir l’exemple</button></p>
+  </section>
+
+  <section>
+    <h2>2. Le HTML produit</h2>
+    <p>Un programme parcourt le XML élément par élément et écrit le HTML correspondant :</p>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>XML</th><th>HTML</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;texte graphie="…"&gt;</code></td><td><code>&lt;div class="texte" lang="br" data-graphie="…"&gt;</code></td></tr>
+          <tr><td><code>&lt;p&gt;</code></td><td><code>&lt;p&gt;</code></td></tr>
+          <tr><td><code>&lt;w peurunvan="…"&gt;</code></td><td><code>&lt;span class="skritur" data-peurunvan="…"&gt;</code></td></tr>
+          <tr><td><code>&lt;w aire="…" courant="…"&gt;</code></td><td><code>&lt;span class="stumm-rannyezhel" data-aire="…" data-courant="…"&gt;</code></td></tr>
+          <tr><td>les deux à la fois</td><td>les deux classes : <code>class="skritur stumm-rannyezhel"</code></td></tr>
+          <tr><td>le texte</td><td>recopié tel quel</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La classe se déduit des attributs présents, et chaque attribut est recopié avec le préfixe <code>data-</code>, réservé en HTML aux données propres à une page. Voici le résultat pour l’exemple :</p>
+    <pre class="code"><code id="code-html"></code></pre>
+  </section>
+
+  <section>
+    <h2>3. L’affichage</h2>
+    <p>Cliquez ou touchez un mot marqué pour ouvrir son info-bulle. Au clavier, la touche Tab passe d’un mot marqué à l’autre, Entrée ouvre la bulle et Échap la ferme.</p>
+    <p class="legende-rendu"><span class="skritur">surligné</span> : graphie modifiée · <span class="stumm-rannyezhel">souligné</span> : variante dialectale</p>
+    <div class="cadre-rendu">
+      <div id="rendu"></div>
+      <div id="annonce" role="status"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="origine">D’où vient le XML</h2>
+    <p>Personne n’a à écrire ce XML à la main. On part d’un document ordinaire (texte brut, Word ou LibreOffice), et plusieurs voies se complètent.</p>
+
+    <h3>Le convertisseur pré-annote</h3>
+    <ol>
+      <li>On récupère le texte du document : un fichier <code>.txt</code> tel quel, une ligne vide séparant les paragraphes, ou un document Word (<code>.docx</code>) ou LibreOffice (<code>.odt</code>) enregistré au format texte.</li>
+      <li>Le convertisseur découpe le texte en mots et consulte son lexique, ses règles et sa liste de variantes dialectales. Chaque mot dont la graphie change, ou qui est une variante, devient un élément <code>&lt;w&gt;</code> avec ses attributs ; les autres restent du texte simple.</li>
+      <li>On relit le XML obtenu et on ne corrige que les erreurs et les cas douteux. Ce fichier devient la version de référence.</li>
+    </ol>
+    <p>Le convertisseur de ce site repère déjà ces mots : ce sont ceux qu’il surligne ou souligne. Il les présente aujourd’hui en HTML ; la sortie au format XML reste à ajouter.</p>
+
+    <h3>On annote dans Word ou LibreOffice</h3>
+    <p>Pour les mots que le convertisseur ne connaît pas encore, on peut annoter directement dans son traitement de texte :</p>
+    <ul>
+      <li>on applique aux mots concernés l’un de deux styles de caractère, « skritur » ou « stumm-rannyezhel » ;</li>
+      <li>on note la forme peurunvan, l’aire ou la forme courante dans un commentaire attaché au mot ;</li>
+      <li>l’outil libre Pandoc lit ces styles et ces commentaires (<code>pandoc -f docx+styles --track-changes=all</code>), et un petit filtre transforme chaque mot stylé en élément <code>&lt;w&gt;</code>.</li>
+    </ul>
+    <p>Un fichier <code>.docx</code> est d’ailleurs lui-même une archive de fichiers XML : un script peut aussi le lire directement.</p>
+
+    <h3>Ou une notation légère dans un fichier texte</h3>
+    <p>Sans traitement de texte, on peut taper une notation courte, par exemple <code>skriwer{peurunvan=skriver}</code> ou <code>mar{aire=Gwened-Uhel, courant=meur}</code>, qu’un script de quelques lignes convertit en XML. C’est plus rapide à saisir que du XML, mais moins confortable qu’un traitement de texte.</p>
+
+    <p>Les deux premières voies se combinent bien : le convertisseur pré-annote, on corrige dans un format familier, et chaque correction ajoutée au lexique allège le travail sur le texte suivant.</p>
+  </section>
+
+  <section>
+    <h2>Comment le XML devient du HTML</h2>
+    <p>Sur cette page, la conversion se fait dans le navigateur, par une trentaine de lignes de JavaScript visibles dans le code source. Le même travail peut se faire avec XSLT, le langage standard de transformation du XML, à l’aide d’un outil comme <code>xsltproc</code> ou Saxon, ou encore avec un script en Python. Dans tous les cas, le principe est celui du tableau ci-dessus : chaque élément XML est remplacé par son équivalent HTML, et le texte n’est jamais modifié.</p>
+    <details>
+      <summary>La même conversion en XSLT</summary>
+      <p>Cette feuille de style produit le même HTML : <code>xsltproc balisage.xsl texte.xml &gt; texte.html</code>.</p>
+      <pre class="code"><code>&lt;xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+  &lt;xsl:output method="html" encoding="utf-8"/&gt;
+
+  &lt;xsl:template match="texte"&gt;
+    &lt;div class="texte" lang="br" data-graphie="{@graphie}"&gt;
+      &lt;xsl:apply-templates/&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match="p"&gt;
+    &lt;p&gt;&lt;xsl:apply-templates/&gt;&lt;/p&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match="w"&gt;
+    &lt;span&gt;
+      &lt;xsl:attribute name="class"&gt;
+        &lt;xsl:if test="@peurunvan"&gt;skritur&lt;/xsl:if&gt;
+        &lt;xsl:if test="@peurunvan and @aire"&gt;&lt;xsl:text&gt; &lt;/xsl:text&gt;&lt;/xsl:if&gt;
+        &lt;xsl:if test="@aire"&gt;stumm-rannyezhel&lt;/xsl:if&gt;
+      &lt;/xsl:attribute&gt;
+      &lt;xsl:for-each select="@*"&gt;
+        &lt;xsl:attribute name="data-{local-name()}"&gt;&lt;xsl:value-of select="."/&gt;&lt;/xsl:attribute&gt;
+      &lt;/xsl:for-each&gt;
+      &lt;xsl:apply-templates/&gt;
+    &lt;/span&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</code></pre>
+    </details>
+    <p>Le même fichier XML peut donner d’autres sorties. Pour un ePub ou un texte imprimé, le programme place un appel de note après chaque variante dialectale et regroupe les explications en fin de texte. Pour le texte en peurunvan, il remplace chaque mot par la valeur de son attribut <code>peurunvan</code>.</p>
+  </section>
+
+  <section>
+    <h2>Comment naissent les info-bulles</h2>
+    <p>Le HTML ne contient aucun texte de bulle, seulement les attributs <code>data-</code>. Un petit script s’en charge :</p>
+    <ol>
+      <li>il rend chaque mot marqué accessible au clavier ;</li>
+      <li>quand on clique, touche ou valide un mot, il lit ses attributs <code>data-peurunvan</code>, <code>data-aire</code> et <code>data-courant</code>, et compose le texte de la bulle (« Peurunvan : skriver », « Variante dialectale (Gwened-Uhel) », « Forme courante : meur ») ;</li>
+      <li>il affiche la bulle sous le mot et la referme au clic suivant, ailleurs sur la page ou avec Échap ;</li>
+      <li>il annonce son contenu aux lecteurs d’écran.</li>
+    </ol>
+    <p>La formulation de la bulle est écrite à un seul endroit, dans le script : pour la changer, il suffit de modifier quelques lignes, et tout le texte suit.</p>
+    <p>L’attribut <code>title</code>, plus simple, ne convient pas ici : sa bulle n’apparaît qu’au survol de la souris, jamais sur un écran tactile ni sur une liseuse, et les lecteurs d’écran le lisent de façon inégale.</p>
+  </section>
+
+  <footer>
+    <p><a href="index.html">← Retour au convertisseur</a></p>
+    <p>Réalisé par <a href="https://bona-pellissier.net/">Morgane Bona-Pellissier</a>.</p>
+    <p><a class="lien-github" href="https://github.com/crispyfunicular/graphies-bzh"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code source sur GitHub</a></p>
+  </footer>
+</main>
+
+<script>
+// L'exemple de départ, rétabli par le bouton « Rétablir l'exemple ».
+const EXEMPLE = `<texte graphie="peurunvan-amenage">
+  <p>Ma <w peurunvan="skriver">skriwer</w> un destennig vihan
+  e <w aire="Gwened-Uhel" courant="meur">mar</w> a feson,
+  da <w peurunvan="skouer">skwer</w>,
+  e c’heller klask e-barzh an diforc’hioù ha reiñ evel-se d’an deskidi an alc’hwezioù
+  <w peurunvan="evit" aire="Gwened" courant="ewid">aweid</w> kompren
+  <w peurunvan="pep">peb</w> unan…</p>
+</texte>`;
+
+const $ = (id) => document.getElementById(id);
+const champXml = $("xml"), codeHtml = $("code-html"), etat = $("etat-xml");
+const cadre = document.querySelector(".cadre-rendu"), rendu = $("rendu"), annonce = $("annonce");
+const MOT_MARQUE = "[data-peurunvan], [data-aire]";
+
+// ── 1. XML → HTML ───────────────────────────────────────────────────────────
+
+const echapper = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Chaque attribut XML devient un attribut data- du même nom. */
+const donnees = (element) => [...element.attributes]
+  .map((a) => ` data-${a.localName}="${echapper(a.value)}"`).join("");
+
+/** Convertit un nœud XML et son contenu en texte HTML. */
+function versHtml(noeud) {
+  if (noeud.nodeType === Node.TEXT_NODE) return echapper(noeud.data);
+  if (noeud.nodeType !== Node.ELEMENT_NODE) return "";            // commentaires, etc.
+  const contenu = [...noeud.childNodes].map(versHtml).join("");
+  switch (noeud.localName) {
+    case "texte":
+      return `<div class="texte" lang="br"${donnees(noeud)}>${contenu}</div>`;
+    case "p":
+      return `<p>${contenu}</p>`;
+    case "w": {
+      const classes = [noeud.hasAttribute("peurunvan") && "skritur",
+                       noeud.hasAttribute("aire") && "stumm-rannyezhel"].filter(Boolean);
+      const classe = classes.length ? ` class="${classes.join(" ")}"` : "";
+      return `<span${classe}${donnees(noeud)}>${contenu}</span>`;
+    }
+    default:                                                       // balise inconnue : son texte seul
+      return contenu;
+  }
+}
+
+function mettreAJour() {
+  const doc = new DOMParser().parseFromString(champXml.value, "application/xml");
+  const erreur = doc.querySelector("parsererror");
+  if (erreur) {
+    // Le message vient du navigateur, en anglais : on en garde la position et l'erreur.
+    const texte = erreur.textContent;
+    const position = texte.match(/line (?:number )?(\d+)(?:,| at) column (\d+)/i);
+    const message = (erreur.querySelector("div")?.textContent || texte.split("\n")[0])
+      .replace(/^error on line \d+ at column \d+:\s*/i, "").trim().replace(/\.$/, "");
+    etat.textContent = `Le XML n’est pas bien formé${position ? ` (ligne ${position[1]}, colonne ${position[2]})` : ""} : ${message}. `
+      + "Le HTML et l’affichage gardent la dernière version correcte.";
+    etat.className = "erreur-xml";
+    return;
+  }
+  etat.textContent = "XML bien formé.";
+  etat.className = "";
+  const html = versHtml(doc.documentElement);
+  codeHtml.textContent = html;
+  fermer();
+  rendu.innerHTML = html;
+  for (const mot of rendu.querySelectorAll(MOT_MARQUE)) {
+    mot.tabIndex = 0;
+    mot.setAttribute("role", "button");
+    mot.setAttribute("aria-expanded", "false");
+  }
+}
+
+// ── 2. Les info-bulles ──────────────────────────────────────────────────────
+
+/** Le texte de la bulle, composé à partir des attributs data- du mot. */
+function lignesBulle({ peurunvan, aire, courant }) {
+  const lignes = [];
+  if (peurunvan) lignes.push(["Peurunvan : ", peurunvan]);
+  if (aire) lignes.push([`Variante dialectale (${aire})`, null]);
+  if (courant) lignes.push(["Forme courante : ", courant]);
+  return lignes;
+}
+
+let ouvert = null;
+
+function ouvrir(mot) {
+  const bulle = document.createElement("div");
+  bulle.className = "bulle";
+  for (const [etiquette, forme] of lignesBulle(mot.dataset)) {
+    const p = document.createElement("p");
+    p.append(etiquette);
+    if (forme) {
+      const i = document.createElement("i");
+      i.lang = "br";
+      i.textContent = forme;
+      p.append(i);
+    }
+    bulle.append(p);
+  }
+  annonce.replaceChildren(bulle);                // la zone role="status" annonce la bulle
+  mot.setAttribute("aria-expanded", "true");
+  ouvert = mot;
+  placer();
+}
+
+/** Place la bulle sous le mot ouvert, sans dépasser du cadre. */
+function placer() {
+  const bulle = annonce.firstElementChild;
+  if (!ouvert || !bulle) return;
+  const m = ouvert.getBoundingClientRect(), c = cadre.getBoundingClientRect();
+  const gauche = m.left - c.left - cadre.clientLeft;
+  bulle.style.top = `${m.bottom - c.top - cadre.clientTop + 6}px`;
+  bulle.style.left = `${Math.max(0, Math.min(gauche, cadre.clientWidth - bulle.offsetWidth))}px`;
+}
+
+function fermer() {
+  if (!ouvert) return;
+  ouvert.setAttribute("aria-expanded", "false");
+  annonce.replaceChildren();
+  ouvert = null;
+}
+
+rendu.addEventListener("click", (e) => {
+  const mot = e.target.closest(MOT_MARQUE);
+  const etaitOuvert = mot && mot === ouvert;
+  fermer();
+  if (mot && !etaitOuvert) ouvrir(mot);
+});
+rendu.addEventListener("keydown", (e) => {
+  const mot = e.target.closest(MOT_MARQUE);
+  if (mot && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    mot.click();
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fermer(); });
+document.addEventListener("click", (e) => { if (!cadre.contains(e.target)) fermer(); });
+window.addEventListener("resize", placer);   // sur mobile, le défilement redimensionne la fenêtre
+
+// ── Démarrage ───────────────────────────────────────────────────────────────
+
+champXml.value = EXEMPLE;
+champXml.addEventListener("input", mettreAJour);
+$("retablir").addEventListener("click", () => { champXml.value = EXEMPLE; mettreAJour(); });
+mettreAJour();
+</script>
+</body>
+</html>

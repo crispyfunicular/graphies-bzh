@@ -30,6 +30,7 @@ On tape ou on colle un texte, et la conversion s'affiche au fur et à mesure.
 - **Détail des modifications** indique, pour chaque mot, l'entrée du lexique ou la règle appliquée, et la variante dialectale s'il y a lieu.
 - Le lien **Comment ça marche ?** mène à une seconde page (`fonctionnement.html`) qui présente la méthode, les étapes, les règles et le lexique de chaque paire, les variantes dialectales et les limites. Ses tableaux sont lus directement dans les fichiers JSON : ils restent à jour quand on enrichit les données.
 - Le lien **État de l'art** mène à une troisième page (`etat-art.html`) : vingt-huit projets menés sur d'autres langues pour écrire, convertir et expliquer variantes graphiques et dialectales, avec ce que le breton peut en reprendre.
+- Le lien **Du XML à la page** mène à une quatrième page (`balisage.html`) : un texte annoté en XML (graphie et variantes dialectales), la façon de l'obtenir à partir d'un document Word ou texte, sa conversion en HTML et son affichage avec des info-bulles. L'exemple XML se modifie directement dans la page.
 
 La page est statique (HTML, CSS, JavaScript) : il n'y a ni serveur d'application ni dépendance à installer.
 
@@ -109,6 +110,7 @@ La page [`fonctionnement.html`](fonctionnement.html) déroule ces étapes sur un
 | [`fonctionnement.html`](fonctionnement.html) | Page « Comment ça marche ? » : méthode, étapes, règles, lexique et limites |
 | [`fonctionnement.js`](fonctionnement.js) | Remplit les tableaux de la page Fonctionnement à partir des fichiers JSON |
 | [`etat-art.html`](etat-art.html) | Page « État de l'art » : projets menés sur d'autres langues et leur intérêt pour le breton |
+| [`balisage.html`](balisage.html) | Page « Du XML à la page » : balisage XML d'un texte annoté, conversion en HTML et info-bulles |
 | [`style.css`](style.css) | Mise en forme commune aux trois pages |
 | [`convertisseur.js`](convertisseur.js) | Moteur de conversion de la page web, portage en JavaScript de `correspondance.py`, étendu aux autres paires et aux variantes dialectales |
 | [`correspondance.py`](correspondance.py) | Moteur de conversion en Python et ligne de commande (vannetais ↔ KLT) |

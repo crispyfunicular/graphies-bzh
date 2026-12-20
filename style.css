@@ -1,4 +1,4 @@
-/* style.css – mise en forme commune au convertisseur (index.html) et aux pages Fonctionnement et État de l’art. */
+/* style.css – mise en forme commune au convertisseur (index.html) et aux pages Fonctionnement, État de l’art et Du XML à la page. */
 
 :root {
   color-scheme: light dark;
@@ -173,6 +173,44 @@ main.etat-art { max-width: 72rem; }
 .etat-art th:nth-child(2) { width: 12%; }
 .etat-art th:nth-child(3) { width: 11%; }
 .etat-art th:nth-child(4) { width: 28%; }
+
+/* Page Du XML à la page (balisage.html) */
+.balisage textarea.code-xml {
+  display: block; flex: none; min-height: 0; padding: .9rem;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: .75rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88rem; line-height: 1.55;
+}
+.balisage textarea.code-xml:focus-visible { border-color: var(--accent); }
+.actions {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem;
+  margin: .5rem 0 0; font-size: .9rem; color: var(--doux);
+}
+.erreur-xml { color: var(--erreur); }
+.discret { padding: .15rem .75rem; border-radius: 999px; font-size: .875rem; border: 1px solid var(--bord); background: transparent; }
+.discret:hover { border-color: var(--accent); }
+pre.code {
+  margin: .6rem 0; padding: .9rem; overflow-x: auto;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: .75rem;
+  font-size: .88rem; line-height: 1.55;
+}
+pre.code code { padding: 0; background: none; white-space: pre; font-size: inherit; }
+.balisage .skritur { background: var(--surligne); border-radius: .2rem; }
+.balisage .stumm-rannyezhel { border-bottom: 2px solid var(--dialecte); }
+.legende-rendu { font-size: .9rem; color: var(--doux); }
+.legende-rendu span { padding: 0 .25rem; color: var(--texte); }
+.cadre-rendu {
+  position: relative; padding: .25rem 1.25rem;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: .75rem;
+}
+#rendu { font-size: 1.1rem; line-height: 1.9; }
+#rendu [role="button"] { cursor: pointer; }
+.bulle {
+  position: absolute; z-index: 5; width: max-content; max-width: min(22rem, 100%);
+  padding: .45rem .75rem; background: var(--carte); color: var(--texte);
+  border: 1px solid var(--doux); border-radius: .5rem; box-shadow: 0 2px 8px rgb(0 0 0 / .15);
+  font-size: .9rem; line-height: 1.4;
+}
+.bulle p { margin: .1rem 0; }
 
 @media (max-width: 48rem) {
   main { padding-top: 1.25rem; }
